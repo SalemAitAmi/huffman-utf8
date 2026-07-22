@@ -1,0 +1,15 @@
+/build/
+/out/
+/reports/
+/huffman
+/huffman-pg
+/huffman-dbg
+gmon.out
+__pycache__/
+# in/: keep the directory skeleton, never the payloads (they are large and
+# mostly third-party).  `make corpus` regenerates the synthetic cases
+# byte-for-byte; `make fetch` re-downloads the real ones.
+/in/**
+!/in/README.md
+!/in/**/
+!/in/**/.gitkeep
