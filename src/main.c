@@ -12,7 +12,7 @@
   #include <time.h>
   static double now_sec(void){ return (double)clock()/CLOCKS_PER_SEC; }
 #endif
-static const char *SN[] = { "flat", "ext", "canon" };
+
 static void usage(const char *p)
 {
     fprintf(stderr,
@@ -30,9 +30,25 @@ static void usage(const char *p)
       "  --window  N                 I/O window bytes       (default %u)\n"
       "  --reps    N                 bench repetitions      (default 1)\n"
       "  --json    FILE              write JSON\n"
-      "  --verbose\n",
+      "  --verbose\n"
+      "\nExit: 0 ok  1 usage  2 io  3 mem  4 format  5 arg  6 alphabet-overflow\n",
       p,p,p,p,p, HUFF_MAX_CODE_LEN, HUFF_DEFAULT_LIMIT, HUFF_MAX_CODE_LEN,
       HUFF_MAX_HWIDTH, HUFF_DEFAULT_WINSZ);
+}
+
+/*  Distinct exit codes so the harness can tell an expected
+ *  alphabet-overflow from a real regression without scraping stderr.   */
+static int exit_code(int rc)
+{
+    switch (rc) {
+        case HUFF_OK:        return 0;
+        case HUFF_ERR_IO:    return 2;
+        case HUFF_ERR_MEM:   return 3;
+        case HUFF_ERR_FMT:   return 4;
+        case HUFF_ERR_ARG:   return 5;
+        case HUFF_ERR_ALPHA: return 6;
+        default:             return 1;   /* 1 = usage */
+    }
 }
 /* ── JSON helpers ─────────────────────────────────────────────────────── */
 static void json_cp(FILE *f, uint32_t cp)
@@ -54,15 +70,21 @@ static int do_dump(const char *huf, const huff_cfg_t *cfg)
     if (rc) { fprintf(stderr, "dump: bad header\n"); return 1; }
     static huff_code_t codes[HUFF_MAX_SYMBOLS];
     huff_gen_canonical(h->len, h->nsym, codes);
+
+    int stored = (h->flags & HUFF_F_STORED) != 0;
+
     huff_lut_t *L = huff_lut_instance();
     int hw = cfg->hwidth ? cfg->hwidth : h->hw_hint;
-    huff_lut_build(L, h->len, codes, h->nsym, hw, cfg->method == HUFF_M_CANON);
+    if (h->nsym) huff_lut_build(L, h->len, codes, h->nsym, hw, cfg->method == HUFF_M_CANON);
+    else         memset(L, 0, sizeof *L);
+
     FILE *o = cfg->json_path ? fopen(cfg->json_path, "w") : stdout;
     if (!o) { perror(cfg->json_path); return 1; }
-    fprintf(o, "{\n  \"version\": %u,\n  \"alphabet\": \"%s\",\n", h->version,
-            (h->flags & HUFF_F_UTF8) ? "utf8" : "byte");
+    fprintf(o, "{\n  \"version\": %u,\n  \"stored\": %s,\n  \"alphabet\": \"%s\",\n",
+            h->version, stored ? "true" : "false",
+            stored ? "stored" : ((h->flags & HUFF_F_UTF8) ? "utf8" : "byte"));
     fprintf(o, "  \"strategy\": \"%s\",\n  \"hwidth\": %d,\n  \"max_len\": %u,\n",
-            SN[L->strategy], L->hw, h->maxlen);
+            stored ? "stored" : huff_strategy_name(L->strategy), L->hw, h->maxlen);
     fprintf(o, "  \"original_bytes\": %llu,\n  \"symbol_count\": %llu,\n"
                "  \"compressed_bits\": %llu,\n  \"num_symbols\": %u,\n",
             (unsigned long long)h->orig_bytes, (unsigned long long)h->n_symbols,
@@ -98,9 +120,15 @@ static int do_info(const char *huf)
     huff_hdr_t *h = huff_hdr_scratch();
     int rc = huff_read_header(f, h);
     fclose(f);
+
+    const char *al = (h->flags & HUFF_F_STORED) ? "stored"
+                   : ((h->flags & HUFF_F_UTF8)  ? "utf8" : "byte");
+    const char *st = (h->flags & HUFF_F_STORED) ? "stored"
+                   : huff_strategy_name(h->strategy);
+
     if (rc) return 1;
-    printf("alphabet    : %s\n", (h->flags & HUFF_F_UTF8) ? "utf8" : "byte");
-    printf("strategy    : %s (hw hint %u)\n", SN[h->strategy], h->hw_hint);
+    printf("alphabet    : %s\n", al);
+    printf("strategy    : %s (hw hint %u)\n", st, h->hw_hint);
     printf("symbols     : %u unique / %llu emitted\n", h->nsym, (unsigned long long)h->n_symbols);
     printf("max code len: %u\n", h->maxlen);
     printf("original    : %llu bytes\n", (unsigned long long)h->orig_bytes);
@@ -133,6 +161,10 @@ static int do_bench(const char *in, huff_cfg_t *cfg, int reps)
     fclose(f);
     long comp = fsize(huf);
     double mb = (double)h->orig_bytes / (1024.0*1024.0);
+    const char *al = (h->flags & HUFF_F_STORED) ? "stored"
+                   : ((h->flags & HUFF_F_UTF8)  ? "utf8" : "byte");
+    const char *st = (h->flags & HUFF_F_STORED) ? "stored"
+                   : huff_strategy_name(h->strategy);
     printf("{\"orig_bytes\":%llu,\"comp_bytes\":%ld,\"ratio\":%.4f,"
            "\"alphabet\":\"%s\",\"strategy\":\"%s\",\"hwidth\":%u,\"max_len\":%u,"
            "\"nsym\":%u,\"reps\":%d,"
@@ -143,7 +175,7 @@ static int do_bench(const char *in, huff_cfg_t *cfg, int reps)
            "\"static_bytes\":%zu}\n",
            (unsigned long long)h->orig_bytes, comp,
            h->orig_bytes ? (double)comp/(double)h->orig_bytes : 0.0,
-           (h->flags & HUFF_F_UTF8) ? "utf8" : "byte", SN[h->strategy],
+           al, st,
            h->hw_hint, h->maxlen, h->nsym, reps,
            te, tl, tb, tc,
            te>0?mb/te:0, tl>0?mb/tl:0, tb>0?mb/tb:0, tc>0?mb/tc:0,
@@ -194,11 +226,11 @@ int main(int argc, char **argv)
         if (!arg2) { usage(argv[0]); return 1; }
         int rc = huff_encode(arg1, arg2, &cfg);
         if (!rc && cfg.json_path) { huff_cfg_t d = cfg; d.hwidth = 0; do_dump(arg2, &d); }
-        return rc ? 1 : 0;
+        return exit_code(rc);
     }
     if (!strcmp(cmd, "decode")) {
         if (!arg2) { usage(argv[0]); return 1; }
-        return huff_decode(arg1, arg2, &cfg) ? 1 : 0;
+        return exit_code(huff_decode(arg1, arg2, &cfg));
     }
     if (!strcmp(cmd, "bench")) return do_bench(arg1, &cfg, reps);
     if (!strcmp(cmd, "dump"))  return do_dump(arg1, &cfg);

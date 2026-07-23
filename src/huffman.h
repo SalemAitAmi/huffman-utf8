@@ -18,10 +18,20 @@
 #ifndef HUFF_MAX_SYMBOLS
 #define HUFF_MAX_SYMBOLS     4096      /* dense alphabet cap            */
 #endif
+/*  Hard ceiling: tree children are uint16 node indices with
+ *  HUFF_NIL == 0xFFFF and the pool holds 2*HUFF_MAX_SYMBOLS nodes, so
+ *  2*cap must stay below 0xFFFF.  (`nsym` in the header and
+ *  huff_lut_entry_t.val are also uint16, i.e. <= 65535.)               */
+#if HUFF_MAX_SYMBOLS > 32767
+#  error "HUFF_MAX_SYMBOLS must be <= 32767 (uint16 tree node indices)"
+#endif
+#define HUFF_HASH_SIZE       (HUFF_MAX_SYMBOLS * 2)
+#if (HUFF_HASH_SIZE & (HUFF_HASH_SIZE - 1)) != 0
+#  error "HUFF_MAX_SYMBOLS must be a power of two (the hash masks low bits)"
+#endif
 #ifndef HUFF_EXT_ENTRIES
 #define HUFF_EXT_ENTRIES     65536u    /* ext arena: 64Ki * 4B = 256KiB */
 #endif
-#define HUFF_HASH_SIZE       (HUFF_MAX_SYMBOLS * 2)   /* power of two   */
 #define HUFF_MAX_CODE_LEN    24        /* hard ceiling, always limited  */
 #define HUFF_DEFAULT_LIMIT   15
 #define HUFF_MIN_HWIDTH      1
@@ -36,8 +46,13 @@
 #define HUFF_CP_ESCAPE       0x110000u /* +b : raw byte b (invalid UTF-8) */
 /* ─── File format ─────────────────────────────────────────────────────── */
 #define HUFF_MAGIC           0x46465548U   /* "HUFF" LE */
-#define HUFF_VERSION         2
-#define HUFF_F_UTF8          0x01          /* header flag */
+#define HUFF_VERSION         3             /* 3: adds HUFF_F_STORED      */
+#define HUFF_F_UTF8          0x01          /* code-point alphabet        */
+#define HUFF_F_STORED        0x02          /* payload is raw bytes       */
+#define HUFF_F_KNOWN         (HUFF_F_UTF8 | HUFF_F_STORED)
+/*  Header sans symbol table, in bytes.  The `stored` decision compares
+ *  against this, so keep it in sync with huff_read_header/encode.        */
+#define HUFF_HDR_FIXED       36
 /* ─── Enums ───────────────────────────────────────────────────────────── */
 enum { HUFF_ALPHA_AUTO = 0, HUFF_ALPHA_BYTE = 1, HUFF_ALPHA_UTF8 = 2 };
 enum { HUFF_M_LUT      = 0, HUFF_M_BITWISE = 1, HUFF_M_CANON = 2 };
@@ -170,6 +185,7 @@ int  huff_lut_build     (huff_lut_t *, const uint8_t *len,
 void huff_canon_init    (huff_lut_t *, const uint8_t *len, int nsym);
 int  huff_canon_decode  (const huff_lut_t *, huff_bs_t *);   /* -1 = corrupt */
 /* ─── encode.c / decode.c ─────────────────────────────────────────────── */
+const char *huff_strategy_name(int s);          /* bounds-checked */
 int huff_encode        (const char *in, const char *out, const huff_cfg_t *);
 int huff_read_header   (FILE *, huff_hdr_t *);
 huff_hdr_t *huff_hdr_scratch(void);

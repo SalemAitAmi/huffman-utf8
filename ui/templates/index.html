@@ -8,11 +8,12 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">🗜️ <strong>Huffman&nbsp;Lab</strong> <span class="ver">v2 · UTF‑8 · static LUT</span></div>
+  <div class="brand">🗜️ <strong>Huffman&nbsp;Lab</strong> <span class="ver">v3 · in/ → out/enc,out/dec</span></div>
   <div id="envstrip" class="envstrip"></div>
 </header>
 <div class="shell">
   <nav class="sidenav">
+    <a href="#inputs"  class="nav">Inputs</a>
     <a href="#encode"  class="nav">Encode</a>
     <a href="#decode"  class="nav">Decode</a>
     <a href="#verify"  class="nav">Verify&nbsp;(diff)</a>
@@ -21,11 +22,38 @@
     <a href="#viz"     class="nav">Visualize</a>
   </nav>
   <main>
+    <!-- INPUTS -->
+    <section id="p-inputs" class="pane">
+      <h2>Inputs <span class="sub">everything starts from <code>in/</code></span></h2>
+      <div class="card grid">
+        <form id="f-upload">
+          <label>Add a file to in/<input type="file" name="file" required></label>
+          <label>Category<select name="category" id="upcat"><option value="">custom (in/ root)</option></select></label>
+          <button>Upload</button>
+        </form>
+        <form id="f-corpus">
+          <label>Synthetic corpus<span class="hint">deterministic, idempotent</span></label>
+          <label class="chk"><input type="checkbox" name="force" value="1">overwrite existing</label>
+          <button>Generate in/</button>
+        </form>
+        <form id="f-fetch">
+          <label>Real-world samples<span class="hint">network; URLs may rot</span></label>
+          <label>Max bytes / file<input type="number" name="max_bytes" value="8388608"></label>
+          <input type="hidden" name="fetch" value="1">
+          <button>Fetch</button>
+        </form>
+        <form id="f-cleanout">
+          <label>out/<span class="hint">regenerable: enc + dec</span></label>
+          <button class="danger">Clean out/</button>
+        </form>
+      </div>
+      <div id="r-inputs" class="result"></div>
+    </section>
     <!-- ENCODE -->
     <section id="p-encode" class="pane">
-      <h2>Encode</h2>
+      <h2>Encode <span class="sub">in/&lt;rel&gt; → out/enc/&lt;rel&gt;.huf</span></h2>
       <form id="f-encode" class="card grid">
-        <label>File<input type="file" name="file" required></label>
+        <label>Input (in/)<select name="input" class="inpicker" required></select></label>
         <label>Alphabet<select name="alphabet">
           <option value="auto">auto (measure both)</option>
           <option value="byte">byte</option><option value="utf8">utf8</option></select></label>
@@ -36,45 +64,37 @@
     </section>
     <!-- DECODE -->
     <section id="p-decode" class="pane">
-      <h2>Decode</h2>
+      <h2>Decode <span class="sub">out/enc/&lt;rel&gt;.huf → out/dec/&lt;rel&gt;, then diff against in/&lt;rel&gt;</span></h2>
       <form id="f-decode" class="card grid">
-        <label>.huf file<input type="file" name="file" required></label>
+        <label>Input (in/)<select name="input" class="inpicker" required></select></label>
         <label>Decoder<select name="method">
           <option value="lut">LUT (primary + ext)</option>
           <option value="canon">Canonical (no LUT)</option>
           <option value="bitwise">Bitwise tree walk</option></select></label>
         <label>HWIDTH (0 = header hint)<input type="number" name="hwidth" value="0" min="0" max="13"></label>
-        <button>Decode</button>
+        <button>Decode &amp; diff</button>
+      </form>
+      <form id="f-import" class="card grid">
+        <label>…or import an external .huf<span class="hint">lands in out/enc/</span>
+          <input type="file" name="file" required></label>
+        <button>Import</button>
       </form>
       <div id="r-decode" class="result"></div>
     </section>
     <!-- VERIFY -->
     <section id="p-verify" class="pane">
-      <h2>Round‑trip verification <span class="sub">external <code>diff</code>; the coder never guards its own output</span></h2>
+      <h2>Round-trip verification
+        <span class="sub">external <code>diff</code> of in/&lt;rel&gt; vs out/dec/&lt;rel&gt;; the coder never guards its own output</span></h2>
       <form id="f-verify" class="card">
         <div class="grid">
-          <label>Extra file (optional)<input type="file" name="file"></label>
-          <fieldset><legend>Alphabets</legend>
-            <label class="chk"><input type="checkbox" name="alphabets" value="auto" checked>auto</label>
-            <label class="chk"><input type="checkbox" name="alphabets" value="byte" checked>byte</label>
-            <label class="chk"><input type="checkbox" name="alphabets" value="utf8" checked>utf8</label></fieldset>
-          <fieldset><legend>Decoders</legend>
-            <label class="chk"><input type="checkbox" name="methods" value="lut" checked>lut</label>
-            <label class="chk"><input type="checkbox" name="methods" value="canon" checked>canon</label>
-            <label class="chk"><input type="checkbox" name="methods" value="bitwise" checked>bitwise</label></fieldset>
-          <fieldset><legend>Length limits</legend>
-            <label class="chk"><input type="checkbox" name="limits" value="15" checked>15</label>
-            <label class="chk"><input type="checkbox" name="limits" value="12" checked>12</label>
-            <label class="chk"><input type="checkbox" name="limits" value="0" checked>none (24)</label></fieldset>
-          <fieldset><legend>HWIDTH sweep</legend>
-            <label class="chk"><input type="checkbox" name="hwidths" value="0" checked>hint</label>
-            <label class="chk"><input type="checkbox" name="hwidths" value="1" checked>1</label>
-            <label class="chk"><input type="checkbox" name="hwidths" value="4" checked>4</label>
-            <label class="chk"><input type="checkbox" name="hwidths" value="8" checked>8</label>
-            <label class="chk"><input type="checkbox" name="hwidths" value="11" checked>11</label>
-            <label class="chk"><input type="checkbox" name="hwidths" value="13" checked>13</label></fieldset>
+          <label>Tier<select name="tier">
+            <option value="">auto (by file size)</option>
+            <option value="full">full (24 configs)</option>
+            <option value="medium">medium</option>
+            <option value="smoke">smoke</option></select></label>
+          <label>Workers<input type="number" name="workers" value="0" min="0" max="16"></label>
         </div>
-        <fieldset id="casebox"><legend>Corpus cases</legend></fieldset>
+        <div id="casetree"></div>
         <button>Run matrix</button>
       </form>
       <div id="r-verify" class="result"></div>
@@ -83,8 +103,7 @@
     <section id="p-bench" class="pane">
       <h2>Benchmark</h2>
       <form id="f-bench" class="card grid">
-        <label>File<input type="file" name="file"></label>
-        <label>…or corpus case<select name="case" class="casesel"></select></label>
+        <label>Input (in/)<select name="input" class="inpicker" required></select></label>
         <label>Reps<input type="number" name="reps" value="3" min="1" max="50"></label>
         <label>HWIDTH<input type="number" name="hwidth" value="0" min="0" max="13"></label>
         <label>Alphabet<select name="alphabet"><option>auto</option><option>byte</option><option>utf8</option></select></label>
@@ -95,7 +114,7 @@
     </section>
     <!-- PROFILE -->
     <section id="p-profile" class="pane">
-      <h2>Profiling <span class="sub">reports are generated, parsed and rendered here — no <code>.out</code> spelunking</span></h2>
+      <h2>Profiling <span class="sub">artefacts land in <code>reports/&lt;run-id&gt;/</code></span></h2>
       <form id="f-profile" class="card grid">
         <label>Tool<select name="tool">
           <option value="cachegrind">Cachegrind</option>
@@ -107,14 +126,13 @@
           <option value="bench">bench (encode+all decoders)</option>
           <option value="encode">encode</option>
           <option value="decode">decode</option></select></label>
-        <label>File<input type="file" name="file"></label>
-        <label>…or corpus case<select name="case" class="casesel"></select></label>
+        <label>Input (in/)<select name="input" class="inpicker" required></select></label>
         <label>Reps<input type="number" name="reps" value="5" min="1" max="200"></label>
         <label>HWIDTH<input type="number" name="hwidth" value="0" min="0" max="13"></label>
         <label>Decoder<select name="method"><option>lut</option><option>canon</option><option>bitwise</option></select></label>
         <label>Alphabet<select name="alphabet"><option>auto</option><option>byte</option><option>utf8</option></select></label>
         <label>Limit<input type="number" name="limit" value="15" min="0" max="24"></label>
-        <label>I1 (cachegrind)<input name="I1" placeholder="32768,8,64"></label>
+        <label>I1<input name="I1" placeholder="32768,8,64"></label>
         <label>D1<input name="D1" placeholder="32768,8,64"></label>
         <label>LL<input name="LL" placeholder="8388608,16,64"></label>
         <button>Run &amp; render</button>
@@ -123,9 +141,9 @@
     </section>
     <!-- VIZ -->
     <section id="p-viz" class="pane">
-      <h2>Visualize</h2>
+      <h2>Visualize <span class="sub">reads out/enc/&lt;rel&gt;.huf</span></h2>
       <form id="f-viz" class="card grid">
-        <label>.huf file<input type="file" name="file" required></label>
+        <label>Input (in/)<select name="input" class="inpicker" required></select></label>
         <label>LUT width<input type="number" name="hwidth" value="4" min="1" max="13"></label>
         <button>Generate</button>
       </form>

@@ -25,3 +25,12 @@ diff doc.txt doc.out && echo OK
 ./huffman bench corpus/utf8_cjk.txt --reps 10 | jq
 for hw in 8 9 10 11 12 13; do ./huffman decode doc.huf /tmp/o --hwidth $hw --verbose 2>&1 | head -3; done
 ```
+
+
+```
+make clean && make tools                 # SYMS=4096 default
+make corpus                              # generates in/ (deterministic, idempotent)
+make fetch MAX_BYTES=8388608             # optional: e-books, wiki, tatoeba, CC WET, HTML
+make verify                              # tiered; in/<rel> vs out/dec/<rel>
+make ui                                  # Inputs tab shows the whole tree + status
+```

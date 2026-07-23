@@ -22,6 +22,14 @@ int huff_read_header(FILE *fp, huff_hdr_t *h)
     if (magic != HUFF_MAGIC)   { fprintf(stderr, "decode: bad magic\n");            return HUFF_ERR_FMT; }
     if (h->version != HUFF_VERSION) { fprintf(stderr, "decode: version %u unsupported (need %d)\n",
                                               h->version, HUFF_VERSION); return HUFF_ERR_FMT; }
+    if (h->flags & ~(unsigned)HUFF_F_KNOWN) {
+        fprintf(stderr, "decode: unknown header flags 0x%02X\n", h->flags);
+        return HUFF_ERR_FMT;                    /* never silently mis-decode */
+    }
+    if ((h->flags & HUFF_F_STORED) && h->nsym) {
+        fprintf(stderr, "decode: stored block must carry no symbol table\n");
+        return HUFF_ERR_FMT;
+    }
     if (h->nsym > HUFF_MAX_SYMBOLS) { fprintf(stderr, "decode: nsym %u > cap\n", h->nsym); return HUFF_ERR_ALPHA; }
     uint32_t prev = 0;
     for (int i = 0; i < h->nsym; i++) {
@@ -44,6 +52,21 @@ static int open_pair(const char *in, const char *out, huff_hdr_t *h,
     if (!*fout) { fclose(*fin); return HUFF_ERR_IO; }
     return HUFF_OK;
 }
+
+static int copy_n(FILE *fi, FILE *fo, uint64_t n, size_t winsz)
+{
+    uint8_t *b = (uint8_t *)malloc(winsz);
+    if (!b) return HUFF_ERR_MEM;
+    while (n) {
+        size_t want = (n < (uint64_t)winsz) ? (size_t)n : winsz;
+        size_t got  = fread(b, 1, want, fi);
+        if (!got) { free(b); return HUFF_ERR_IO; }
+        if (fwrite(b, 1, got, fo) != got) { free(b); return HUFF_ERR_IO; }
+        n -= got;
+    }
+    free(b);
+    return HUFF_OK;
+}
 /* ═══ LUT / canonical decoder (one unified hot loop) ══════════════════ */
 static int decode_tabled(const char *in, const char *out,
                          const huff_cfg_t *cfg, int force_canon)
@@ -59,7 +82,18 @@ static int decode_tabled(const char *in, const char *out,
     huff_lut_t *L = huff_lut_instance();
     rc = huff_lut_build(L, h->len, g_codes, h->nsym, hw, force_canon);
     if (rc) { fclose(fin); fclose(fout); return rc; }
+
     size_t winsz = cfg->winsz ? cfg->winsz : HUFF_DEFAULT_WINSZ;
+    if (h->flags & HUFF_F_STORED) {
+        rc = copy_n(fin, fout, h->orig_bytes, winsz);
+        fclose(fin); fclose(fout);
+        if (cfg->verbose)
+            fprintf(stderr, "method     : stored (no coding)\noutput     : %llu bytes\n",
+                    (unsigned long long)h->orig_bytes);
+        return rc;
+    }
+    if (h->n_symbols == 0) { fclose(fin); fclose(fout); return HUFF_OK; }
+
     huff_bs_t bs;
     if (huff_bs_open_read(&bs, fin, winsz) != HUFF_OK) { fclose(fin); fclose(fout); return HUFF_ERR_MEM; }
     uint8_t *wbuf = (uint8_t *)malloc(winsz + 8);
@@ -99,14 +133,14 @@ static int decode_tabled(const char *in, const char *out,
                 (unsigned long long)nbytes, (unsigned long long)h->orig_bytes,
                 (unsigned long long)decoded, (unsigned long long)h->n_symbols);
     if (cfg->verbose) {
-        static const char *SN[] = { "flat", "ext", "canon" };
         fprintf(stderr,
             "method     : %s  hw=%d  maxlen=%d  (header hint: %s hw=%d)\n"
             "tables     : primary %u entries, %u sub-tables / %u entries, %u slow prefixes\n"
             "             %zu bytes live, %zu bytes static\n"
             "P(ext)     : %.4f%%   P(slow): %.4f%%   (Kraft-weighted)\n"
             "output     : %llu bytes / %llu symbols (%s alphabet)\n",
-            SN[L->strategy], L->hw, L->maxlen, SN[h->strategy], h->hw_hint,
+            huff_strategy_name(L->strategy), L->hw, L->maxlen,
+            huff_strategy_name(h->strategy), h->hw_hint, 
             1u << L->hw, L->n_ext, L->ext_used, L->n_slow,
             L->bytes, huff_lut_static_bytes(),
             100.0 * L->p_ext, 100.0 * L->p_slow,
@@ -128,7 +162,18 @@ int huff_decode_bitwise(const char *in, const char *out, const huff_cfg_t *cfg)
     huff_gen_canonical(h->len, h->nsym, g_codes);
     huff_tree_t *T = huff_tree_scratch();
     int root = huff_rebuild_tree(g_codes, h->nsym, T);
+
     size_t winsz = cfg->winsz ? cfg->winsz : HUFF_DEFAULT_WINSZ;
+    if (h->flags & HUFF_F_STORED) {
+        rc = copy_n(fin, fout, h->orig_bytes, winsz);
+        fclose(fin); fclose(fout);
+        if (cfg->verbose)
+            fprintf(stderr, "method     : stored (no coding)\noutput     : %llu bytes\n",
+                    (unsigned long long)h->orig_bytes);
+        return rc;
+    }
+    if (h->n_symbols == 0) { fclose(fin); fclose(fout); return HUFF_OK; }
+
     huff_bs_t bs;
     huff_bs_open_read(&bs, fin, winsz);
     uint8_t *wbuf = (uint8_t *)malloc(winsz + 8);
