@@ -1,0 +1,5 @@
+<map id="huff_bs_peek" name="huff_bs_peek">
+<area shape="rect" id="Node000001" title="Look at the next lNumBits bits without consuming them." alt="" coords="5,5,113,31"/>
+<area shape="rect" id="Node000002" href="$bitstream_8c.html#a2c8a8a9a02b3684bbe7e2591113ada36" title="Top the read accumulator up to &gt;= HUFF_BS_PEEK_MAX_BITS valid bits." alt="" coords="161,5,267,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,15,147,15,147,21,113,21"/>
+</map>

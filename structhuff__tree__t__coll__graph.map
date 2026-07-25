@@ -1,0 +1,5 @@
+<map id="huff_tree_t" name="huff_tree_t">
+<area shape="rect" id="Node000001" title="Static node pool for both tree construction and tree rebuild." alt="" coords="9,93,101,119"/>
+<area shape="rect" id="Node000002" href="$structhuff__node__t.html" title="One Huffman tree node, 16 bytes, children stored as indices." alt="" coords="5,5,104,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,45,57,93,52,93,52,45"/>
+</map>

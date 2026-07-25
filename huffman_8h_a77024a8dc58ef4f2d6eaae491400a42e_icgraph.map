@@ -1,0 +1,29 @@
+<map id="huff_gen_canonical" name="huff_gen_canonical">
+<area shape="rect" id="Node000001" title="Assign canonical codes (RFC 1951 §3.2.2) from code lengths." alt="" coords="649,129,796,155"/>
+<area shape="rect" id="Node000002" href="$decode_8c.html#ae0109d204bef1e44c158c03b54b69591" title="Decode one bit at a time through an explicit rebuilt tree." alt="" coords="264,104,419,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="636,139,419,124,419,119,636,134"/>
+<area shape="rect" id="Node000006" href="$encode_8c.html#a055e1f93ff250e9d0302228f5b9acf5c" title="Compress pcInPath into a v3 .huf stream at pcOutPath." alt="" coords="291,155,392,180"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="636,150,392,167,392,161,635,145"/>
+<area shape="rect" id="Node000007" href="$decode_8c.html#a324a98045595642e8c6674852ec6f60d" title="Table&#45;driven decode; bForceCanon turns the LUT off entirely." alt="" coords="467,53,601,79"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="677,127,566,81,568,76,679,122"/>
+<area shape="rect" id="Node000010" href="$main_8c.html#a6e57077ac328787476359f5138d45433" title="dump: emit header, LUT plan and the full code table as JSON." alt="" coords="473,205,595,231"/>
+<area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="679,162,568,208,566,203,677,157"/>
+<area shape="rect" id="Node000003" href="$decode_8c.html#acf99c8345f232ac01fc2d6684fe3077a" title="Decode pcInPath to pcOutPath using huff_cfg_t::eMethod." alt="" coords="111,55,213,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="280,103,209,83,210,78,282,98"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a4b4f5d89095d20d9ee32d0215ccc0a9c" title="bench: time encode + all three decoders, print one JSON object." alt="" coords="108,104,216,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="250,119,217,119,217,114,250,114"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse argv, dispatch a verb, and map the result to an exit code." alt="" coords="5,129,60,155"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="119,88,109,94,53,131,50,127,107,89,117,84"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="95,133,61,139,60,134,94,127"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="277,165,60,147,61,142,277,159"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="282,153,207,132,209,127,283,148"/>
+<area shape="rect" id="Node000008" href="$decode_8c.html#aec2fc79681782a6c5f506edf0405dd5d" title="Decode using only the canonical (Moffat&#45;Turpin) algorithm — no LUT." alt="" coords="268,55,415,80"/>
+<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="453,69,415,69,415,64,453,64"/>
+<area shape="rect" id="Node000009" href="$decode_8c.html#a6d4211ca81e9255a1b78b8810faebff7" title="Decode using the primary LUT + extension sub&#45;tables (+ canonical fallback for the prefixes the tables..." alt="" coords="279,5,404,31"/>
+<area shape="poly" id="edge13_Node000007_Node000009" title=" " alt="" coords="469,53,393,33,394,28,470,47"/>
+<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="254,70,213,70,213,65,254,65"/>
+<area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="282,86,210,106,209,101,280,81"/>
+<area shape="poly" id="edge14_Node000009_Node000003" title=" " alt="" coords="282,37,210,57,209,52,280,32"/>
+<area shape="poly" id="edge15_Node000009_Node000005" title=" " alt="" coords="276,38,265,44,251,56,242,68,232,80,218,93,196,106,193,102,214,89,228,77,237,64,247,52,263,40,274,34"/>
+<area shape="poly" id="edge17_Node000010_Node000004" title=" " alt="" coords="458,216,264,195,185,182,107,165,60,152,61,147,109,159,186,177,264,190,459,210"/>
+</map>

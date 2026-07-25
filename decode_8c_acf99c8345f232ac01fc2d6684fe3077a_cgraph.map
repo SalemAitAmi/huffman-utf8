@@ -1,0 +1,82 @@
+<map id="huff_decode" name="huff_decode">
+<area shape="rect" id="Node000001" title="Decode pcInPath to pcOutPath using huff_cfg_t::eMethod." alt="" coords="5,387,107,412"/>
+<area shape="rect" id="Node000002" href="$decode_8c.html#ae0109d204bef1e44c158c03b54b69591" title="Decode one bit at a time through an explicit rebuilt tree." alt="" coords="349,239,504,264"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,384,380,267,382,272,90,389"/>
+<area shape="rect" id="Node000026" href="$decode_8c.html#aec2fc79681782a6c5f506edf0405dd5d" title="Decode using only the canonical (Moffat&#45;Turpin) algorithm — no LUT." alt="" coords="155,387,301,412"/>
+<area shape="poly" id="edge26_Node000001_Node000026" title=" " alt="" coords="107,397,141,397,141,402,107,402"/>
+<area shape="rect" id="Node000034" href="$decode_8c.html#a6d4211ca81e9255a1b78b8810faebff7" title="Decode using the primary LUT + extension sub&#45;tables (+ canonical fallback for the prefixes the tables..." alt="" coords="165,436,291,462"/>
+<area shape="poly" id="edge45_Node000001_Node000034" title=" " alt="" coords="102,410,171,430,169,435,100,415"/>
+<area shape="rect" id="Node000003" href="$bitstream_8c.html#a9c6189048d1178e7c3408e13d51516ed" title="Flush (write mode), free the window, and zero the whole object." alt="" coords="575,164,686,190"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="457,237,551,200,575,192,577,197,553,205,459,242"/>
+<area shape="rect" id="Node000006" href="$bitstream_8c.html#aa5694bd149dd5d0027affc5d49aab73b" title="Initialise pxBs as a reader over pxFile and allocate its window." alt="" coords="559,312,703,338"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="459,262,553,299,574,306,573,311,551,304,457,267"/>
+<area shape="rect" id="Node000007" href="$huffman_8h.html#aef166759d0bddf59226f3a0a29a4ee3a" title="Read and consume lNumBits bits (peek + skip)." alt="" coords="578,263,683,288"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="504,258,564,265,564,271,504,263"/>
+<area shape="rect" id="Node000011" href="$tree_8c.html#a77024a8dc58ef4f2d6eaae491400a42e" title="Assign canonical codes (RFC 1951 §3.2.2) from code lengths." alt="" coords="557,362,704,387"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="442,262,489,304,520,328,553,348,567,354,565,359,551,353,517,332,486,308,439,266"/>
+<area shape="rect" id="Node000013" href="$tree_8c.html#a099aee3548a28dc683bc160036194136" title="Materialise an explicit binary tree from canonical codes." alt="" coords="565,66,697,91"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="433,237,477,172,511,134,550,100,561,94,563,99,554,105,514,137,481,175,437,240"/>
+<area shape="rect" id="Node000015" href="$huffman_8h.html#a7001fcdb250561ccdd488034d755a12b" title="Emit one decoded symbol as output bytes." alt="" coords="571,214,690,239"/>
+<area shape="poly" id="edge14_Node000002_Node000015" title=" " alt="" coords="504,240,557,233,558,238,504,245"/>
+<area shape="rect" id="Node000017" href="$tree_8c.html#a88656cecd4b50d263ed239ad736de5c8" title="Access the shared tree scratch instance." alt="" coords="563,16,698,42"/>
+<area shape="poly" id="edge16_Node000002_Node000017" title=" " alt="" coords="430,238,445,201,470,151,505,97,526,73,550,51,558,46,561,50,554,55,530,76,509,101,474,153,449,203,435,240"/>
+<area shape="rect" id="Node000018" href="$decode_8c.html#aa0b1dad02d58a10275042cfd562ac54d" title="Copy exactly ullBytes bytes from pxFileIn to pxFileOut." alt="" coords="574,411,687,436"/>
+<area shape="poly" id="edge17_Node000002_Node000018" title=" " alt="" coords="437,263,481,327,514,365,554,398,563,403,561,408,550,402,511,369,477,331,433,266"/>
+<area shape="rect" id="Node000019" href="$decode_8c.html#a4c11d3f5910a0c33d827482c29dec40a" title="Open input, parse the header, then open output — in that order." alt="" coords="580,115,681,140"/>
+<area shape="poly" id="edge18_Node000002_Node000019" title=" " alt="" coords="439,237,485,194,517,170,551,149,566,142,569,147,553,154,520,175,489,198,442,241"/>
+<area shape="rect" id="Node000004" href="$bitstream_8c.html#adf48138184cbced81777b5e6c8c94e13" title="Zero&#45;pad the trailing partial byte and push the window to stdio." alt="" coords="771,164,878,190"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="686,174,757,174,757,180,686,180"/>
+<area shape="rect" id="Node000005" href="$bitstream_8c.html#a96697c41543c44cee2ab22353344db82" title="Hand the full window to stdio if it has no room left." alt="" coords="940,239,1095,264"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="863,187,893,200,941,225,959,232,957,237,939,230,891,205,861,192"/>
+<area shape="rect" id="Node000008" href="$huffman_8h.html#a885aa0d4dad42c311cc831d31db8fada" title="Look at the next lNumBits bits without consuming them." alt="" coords="771,536,879,562"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="685,284,711,299,735,324,756,353,788,415,809,474,821,522,816,523,804,476,783,417,751,356,731,328,708,303,682,288"/>
+<area shape="rect" id="Node000010" href="$huffman_8h.html#a28bf4fd8d42b282ab295bf4625d7ae61" title="Consume lNumBits bits previously exposed by huff_bs_peek()." alt="" coords="773,635,876,660"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="685,281,699,289,711,299,727,320,737,341,746,382,744,423,737,462,729,502,727,541,735,581,745,601,759,622,763,626,760,630,755,625,740,604,730,583,722,542,724,501,731,461,739,422,741,383,732,343,722,323,707,303,696,293,682,286"/>
+<area shape="rect" id="Node000009" href="$bitstream_8c.html#a2c8a8a9a02b3684bbe7e2591113ada36" title="Top the read accumulator up to &gt;= HUFF_BS_PEEK_MAX_BITS valid bits." alt="" coords="965,536,1070,562"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="879,546,951,546,951,552,879,552"/>
+<area shape="rect" id="Node000012" href="$tree_8c.html#a3a0b7507830dc0ce7443c09fe1bbe755" title="Reverse the low lNumBits bits of ulValue." alt="" coords="761,586,888,611"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="693,385,711,398,727,420,735,443,736,487,737,530,744,551,759,573,762,576,759,580,755,576,739,553,732,531,731,487,730,444,723,423,707,402,690,389"/>
+<area shape="rect" id="Node000014" href="$tree_8c.html#a02b1266039d1840c9a2b197f6b506198" title="Bump&#45;allocate one empty node from pxTree&#39;s pool." alt="" coords="758,66,891,91"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="697,76,744,76,744,81,697,81"/>
+<area shape="rect" id="Node000016" href="$utf8_8c.html#a4b11ee32f89d036f4035c7aeba6a1db0" title="Encode ulCodePoint as UTF&#45;8 (or as its escaped raw byte)." alt="" coords="757,214,892,239"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="690,224,744,224,744,229,690,229"/>
+<area shape="rect" id="Node000020" href="$decode_8c.html#a83a789e3ebff7ed6364f3f0328194b10" title="Parse and validate a stream header plus its symbol table." alt="" coords="757,115,892,140"/>
+<area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="682,125,744,125,744,130,682,130"/>
+<area shape="rect" id="Node000021" href="$decode_8c.html#ad646332996beaf599308bf878ef1d2fa" title="Read a little&#45;endian uint16 from pxFile." alt="" coords="966,91,1069,116"/>
+<area shape="poly" id="edge20_Node000020_Node000021" title=" " alt="" coords="892,117,952,109,952,114,893,122"/>
+<area shape="rect" id="Node000022" href="$decode_8c.html#ab0255ef0afcb46009fa1b2574ef76641" title="Read a little&#45;endian uint32 from pxFile." alt="" coords="966,140,1069,166"/>
+<area shape="poly" id="edge21_Node000020_Node000022" title=" " alt="" coords="893,134,952,142,952,147,892,139"/>
+<area shape="rect" id="Node000023" href="$decode_8c.html#acd3ae6bf8e3db16d15174d906b35067d" title="Read a little&#45;endian uint64 from pxFile." alt="" coords="966,190,1069,215"/>
+<area shape="poly" id="edge22_Node000020_Node000023" title=" " alt="" coords="865,138,893,149,941,175,962,183,960,188,939,179,891,154,863,143"/>
+<area shape="rect" id="Node000024" href="$decode_8c.html#a73aba2b389fc4c4530b2e17be458057a" title="Read one byte from pxFile." alt="" coords="1143,16,1237,42"/>
+<area shape="poly" id="edge23_Node000020_Node000024" title=" " alt="" coords="869,113,890,100,905,82,912,63,920,43,939,27,986,9,1036,3,1086,5,1130,11,1129,17,1085,10,1037,9,987,15,941,31,924,46,917,64,910,85,894,104,872,117"/>
+<area shape="rect" id="Node000025" href="$decode_8c.html#acb23a87bde2ea66eaa087d1d404bb06e" title="Read a varint written by encode.c&#39;s prvWriteVarint()." alt="" coords="960,42,1075,67"/>
+<area shape="poly" id="edge24_Node000020_Node000025" title=" " alt="" coords="860,112,891,100,939,76,958,69,960,74,941,81,893,105,862,117"/>
+<area shape="poly" id="edge25_Node000025_Node000024" title=" " alt="" coords="1074,43,1128,35,1129,41,1075,49"/>
+<area shape="rect" id="Node000027" href="$decode_8c.html#a324a98045595642e8c6674852ec6f60d" title="Table&#45;driven decode; bForceCanon turns the LUT off entirely." alt="" coords="359,436,494,462"/>
+<area shape="poly" id="edge27_Node000026_Node000027" title=" " alt="" coords="280,410,362,430,361,436,279,415"/>
+<area shape="poly" id="edge28_Node000027_Node000003" title=" " alt="" coords="431,435,491,306,526,238,550,201,561,192,565,197,554,204,531,241,496,309,436,437"/>
+<area shape="poly" id="edge29_Node000027_Node000006" title=" " alt="" coords="439,434,486,392,517,369,551,348,568,340,570,345,553,353,520,373,489,397,443,438"/>
+<area shape="poly" id="edge30_Node000027_Node000008" title=" " alt="" coords="441,460,486,505,518,528,553,545,605,558,659,563,711,562,757,558,757,563,711,567,659,568,604,563,551,550,515,532,482,509,437,464"/>
+<area shape="poly" id="edge31_Node000027_Node000010" title=" " alt="" coords="434,461,446,500,470,553,505,606,527,629,553,647,579,658,606,666,662,672,717,669,765,661,766,666,718,674,662,677,605,671,577,663,551,651,524,633,501,609,465,555,441,502,429,463"/>
+<area shape="poly" id="edge36_Node000027_Node000011" title=" " alt="" coords="457,434,551,397,575,389,577,394,553,402,459,439"/>
+<area shape="poly" id="edge42_Node000027_Node000015" title=" " alt="" coords="430,435,445,399,470,349,505,296,526,271,550,250,560,243,563,247,554,254,530,275,509,299,474,352,450,401,435,437"/>
+<area shape="poly" id="edge43_Node000027_Node000018" title=" " alt="" coords="494,438,560,430,560,435,495,443"/>
+<area shape="poly" id="edge44_Node000027_Node000019" title=" " alt="" coords="432,435,501,276,512,239,518,208,527,180,550,150,566,139,569,143,554,154,532,182,523,210,518,241,507,278,436,437"/>
+<area shape="rect" id="Node000028" href="$lut_8c.html#a7fdfc65230ef99112f95bf33c16eb668" title="Decode one symbol using the canonical tables (the shared slow path)." alt="" coords="557,611,704,636"/>
+<area shape="poly" id="edge32_Node000027_Node000028" title=" " alt="" coords="438,460,483,521,516,557,554,590,578,603,575,608,550,594,512,561,479,525,434,463"/>
+<area shape="rect" id="Node000029" href="$lut_8c.html#a11df84a75935d974e79f6b688f75bf8e" title="Build the decode tables for one stream." alt="" coords="575,712,686,738"/>
+<area shape="poly" id="edge37_Node000027_Node000029" title=" " alt="" coords="434,461,447,505,470,566,506,632,528,663,554,691,573,704,570,709,550,695,524,667,501,635,465,568,442,506,429,463"/>
+<area shape="rect" id="Node000031" href="$lut_8c.html#a5d42ebe175a9c3c21f14fde8af988edd" title="Access the shared decode&#45;table instance." alt="" coords="564,762,697,787"/>
+<area shape="poly" id="edge39_Node000027_Node000031" title=" " alt="" coords="432,462,441,515,461,592,477,634,498,676,523,715,554,748,559,753,556,757,550,752,519,718,493,678,473,636,456,593,436,516,427,463"/>
+<area shape="rect" id="Node000032" href="$lut_8c.html#a03b02738da64a92636dd7eb46ccccb5a" title="Static footprint of this module&#39;s scratch storage." alt="" coords="552,460,709,486"/>
+<area shape="poly" id="edge40_Node000027_Node000032" title=" " alt="" coords="495,454,539,460,538,465,494,460"/>
+<area shape="rect" id="Node000033" href="$encode_8c.html#aff291597ab3f0974eae9a30c5eca9004" title="Human&#45;readable name of a HUFF_S_* strategy value." alt="" coords="555,510,707,535"/>
+<area shape="poly" id="edge41_Node000027_Node000033" title=" " alt="" coords="459,459,553,496,574,503,573,508,551,501,457,464"/>
+<area shape="poly" id="edge34_Node000028_Node000008" title=" " alt="" coords="663,608,756,572,776,564,778,569,758,577,665,613"/>
+<area shape="poly" id="edge35_Node000028_Node000010" title=" " alt="" coords="705,630,760,637,759,642,704,635"/>
+<area shape="poly" id="edge33_Node000028_Node000012" title=" " alt="" coords="704,612,747,606,748,611,705,617"/>
+<area shape="rect" id="Node000030" href="$lut_8c.html#a9355aa49bd1efff39047fc50cd1b3f83" title="Build the canonical (Moffat&#45;Turpin) decode tables from code lengths." alt="" coords="764,712,885,738"/>
+<area shape="poly" id="edge38_Node000029_Node000030" title=" " alt="" coords="686,722,750,722,750,728,686,728"/>
+<area shape="poly" id="edge46_Node000034_Node000027" title=" " alt="" coords="291,446,346,446,346,452,291,452"/>
+</map>

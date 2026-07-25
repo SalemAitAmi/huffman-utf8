@@ -1,0 +1,29 @@
+<map id="huff_strategy_name" name="huff_strategy_name">
+<area shape="rect" id="Node000001" title="Human&#45;readable name of a HUFF_S_* strategy value." alt="" coords="656,132,808,157"/>
+<area shape="rect" id="Node000002" href="$encode_8c.html#a055e1f93ff250e9d0302228f5b9acf5c" title="Compress pcInPath into a v3 .huf stream at pcOutPath." alt="" coords="301,5,403,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="707,124,663,86,636,67,607,52,554,36,500,26,402,19,403,14,500,20,556,31,609,48,639,63,667,82,711,120"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a4b4f5d89095d20d9ee32d0215ccc0a9c" title="bench: time encode + all three decoders, print one JSON object." alt="" coords="115,107,223,132"/>
+<area shape="poly" id="edge17_Node000001_Node000004" title=" " alt="" coords="668,131,590,115,493,100,386,92,279,97,215,109,214,104,278,91,386,87,493,95,591,110,669,126"/>
+<area shape="rect" id="Node000005" href="$decode_8c.html#a324a98045595642e8c6674852ec6f60d" title="Table&#45;driven decode; bForceCanon turns the LUT off entirely." alt="" coords="473,132,608,157"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="642,147,608,147,608,142,642,142"/>
+<area shape="rect" id="Node000009" href="$main_8c.html#a6e57077ac328787476359f5138d45433" title="dump: emit header, LUT plan and the full code table as JSON." alt="" coords="108,205,231,231"/>
+<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="657,163,608,171,401,199,231,216,230,210,400,194,608,166,656,157"/>
+<area shape="rect" id="Node000010" href="$main_8c.html#a62bab3ed7c3a16be49497a0d732cfe1d" title="info: print a human&#45;readable header summary on stdout." alt="" coords="491,257,590,283"/>
+<area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="707,169,662,204,609,240,573,260,570,255,607,236,659,199,704,164"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse argv, dispatch a verb, and map the result to an exit code." alt="" coords="5,156,60,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="289,31,201,55,154,73,109,96,72,127,46,157,42,154,69,123,107,92,152,69,199,50,287,26"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="308,39,280,52,190,109,187,104,277,48,306,34"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="122,139,61,161,59,156,120,134"/>
+<area shape="rect" id="Node000006" href="$decode_8c.html#aec2fc79681782a6c5f506edf0405dd5d" title="Decode using only the canonical (Moffat&#45;Turpin) algorithm — no LUT." alt="" coords="279,107,425,132"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="460,137,425,132,426,127,460,131"/>
+<area shape="rect" id="Node000008" href="$decode_8c.html#a6d4211ca81e9255a1b78b8810faebff7" title="Decode using the primary LUT + extension sub&#45;tables (+ canonical fallback for the prefixes the tables..." alt="" coords="289,156,415,181"/>
+<area shape="poly" id="edge10_Node000005_Node000008" title=" " alt="" coords="460,158,415,163,415,158,459,152"/>
+<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="265,122,223,122,223,117,265,117"/>
+<area shape="rect" id="Node000007" href="$decode_8c.html#acf99c8345f232ac01fc2d6684fe3077a" title="Decode pcInPath to pcOutPath using huff_cfg_t::eMethod." alt="" coords="119,156,220,181"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="292,138,218,158,217,153,291,133"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="105,171,60,171,60,166,105,166"/>
+<area shape="poly" id="edge12_Node000008_Node000004" title=" " alt="" coords="291,155,217,135,218,130,292,150"/>
+<area shape="poly" id="edge11_Node000008_Node000007" title=" " alt="" coords="276,171,221,171,221,166,276,166"/>
+<area shape="poly" id="edge14_Node000009_Node000003" title=" " alt="" coords="120,203,59,181,61,176,122,198"/>
+<area shape="poly" id="edge16_Node000010_Node000003" title=" " alt="" coords="478,282,400,289,306,289,255,284,204,276,154,264,107,246,85,233,67,216,40,183,44,180,70,212,89,228,109,241,156,259,205,271,256,279,306,283,400,283,477,277"/>
+</map>

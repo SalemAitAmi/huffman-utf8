@@ -1,0 +1,13 @@
+<map id="huff_max_code_len" name="huff_max_code_len">
+<area shape="rect" id="Node000001" title="Longest code length in a length table." alt="" coords="587,5,735,31"/>
+<area shape="rect" id="Node000002" href="$encode_8c.html#a055e1f93ff250e9d0302228f5b9acf5c" title="Compress pcInPath into a v3 .huf stream at pcOutPath." alt="" coords="264,5,365,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="573,21,365,21,365,15,573,15"/>
+<area shape="rect" id="Node000005" href="$encode_8c.html#a61c1876d7a9e61ed72d44c6bc0d4af10" title="Choose the LUT root width and table&#45;strategy hint for the decoder." alt="" coords="413,31,539,56"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="573,33,540,37,539,32,573,27"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse argv, dispatch a verb, and map the result to an exit code." alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="250,21,60,21,60,15,250,15"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a4b4f5d89095d20d9ee32d0215ccc0a9c" title="bench: time encode + all three decoders, print one JSON object." alt="" coords="108,31,216,56"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="251,31,217,37,216,32,250,26"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="94,33,60,26,61,21,95,27"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="400,34,365,29,366,23,401,29"/>
+</map>

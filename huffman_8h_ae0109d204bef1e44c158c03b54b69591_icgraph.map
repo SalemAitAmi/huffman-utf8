@@ -1,0 +1,10 @@
+<map id="huff_decode_bitwise" name="huff_decode_bitwise">
+<area shape="rect" id="Node000001" title="Decode one bit at a time through an explicit rebuilt tree." alt="" coords="264,31,419,56"/>
+<area shape="rect" id="Node000002" href="$decode_8c.html#acf99c8345f232ac01fc2d6684fe3077a" title="Decode pcInPath to pcOutPath using huff_cfg_t::eMethod." alt="" coords="111,5,213,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="250,33,213,28,213,22,251,28"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a4b4f5d89095d20d9ee32d0215ccc0a9c" title="bench: time encode + all three decoders, print one JSON object." alt="" coords="108,55,216,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="250,58,217,63,216,57,250,53"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse argv, dispatch a verb, and map the result to an exit code." alt="" coords="5,31,60,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,33,61,41,60,36,97,28"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="94,57,60,51,61,46,95,52"/>
+</map>

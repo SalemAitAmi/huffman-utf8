@@ -1,0 +1,16 @@
+<map id="huff_build_lengths" name="huff_build_lengths">
+<area shape="rect" id="Node000001" title="Build Huffman code lengths for lNumSymbols frequencies, limited to at most lLimit bits." alt="" coords="5,79,147,104"/>
+<area shape="rect" id="Node000002" href="$tree_8c.html#a630c6dbed46a1f9f08cfc5038feec8a3" title="Force every code length to &lt;= lLimit while keeping the code complete (Kraft sum exactly 1)." alt="" coords="195,29,333,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,76,201,56,202,61,126,81"/>
+<area shape="rect" id="Node000005" href="$tree_8c.html#a434dc7cd7f86030e519f04c24055f9bc" title="Pop the minimum node index from g_usHeap." alt="" coords="213,79,315,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="147,89,199,89,199,94,147,94"/>
+<area shape="rect" id="Node000007" href="$tree_8c.html#a8f34a8b4544ca11caf0cba3660bf49ef" title="Push node usNode onto g_usHeap and restore the heap property." alt="" coords="210,128,318,153"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="126,101,202,122,201,127,124,107"/>
+<area shape="rect" id="Node000003" href="$tree_8c.html#a1650bf475b76115cc28f00e0f7c8fd3f" title="Ceiling of log2: the shortest fixed&#45;width code covering lValue distinct values." alt="" coords="405,5,517,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="333,31,391,24,392,29,334,36"/>
+<area shape="rect" id="Node000004" href="$tree_8c.html#ae8ad6e300ba16406b68b7a22d1482a9a" title="Sort symbol indices into g_usFreqOrder, ascending by (freq, index)." alt="" coords="381,55,541,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="334,48,368,53,367,58,333,54"/>
+<area shape="rect" id="Node000006" href="$tree_8c.html#a1911e125424535c1c1aa0934b8b58267" title="Heap ordering predicate: lower frequency first, then lower index." alt="" coords="408,116,515,141"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="315,98,395,113,394,119,314,103"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="318,135,394,130,395,135,318,140"/>
+</map>

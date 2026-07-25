@@ -1,0 +1,17 @@
+<map id="prvHeapLess" name="prvHeapLess">
+<area shape="rect" id="Node000001" title="Heap ordering predicate: lower frequency first, then lower index." alt="" coords="759,31,865,56"/>
+<area shape="rect" id="Node000002" href="$tree_8c.html#a434dc7cd7f86030e519f04c24055f9bc" title="Pop the minimum node index from g_usHeap." alt="" coords="606,5,707,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="745,35,707,29,708,24,746,30"/>
+<area shape="rect" id="Node000007" href="$tree_8c.html#a8f34a8b4544ca11caf0cba3660bf49ef" title="Push node usNode onto g_usHeap and restore the heap property." alt="" coords="603,55,711,80"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="746,56,711,62,711,56,745,51"/>
+<area shape="rect" id="Node000003" href="$tree_8c.html#a7fda392d5d82379ac469507f48a552d5" title="Build Huffman code lengths for lNumSymbols frequencies, limited to at most lLimit bits." alt="" coords="413,31,555,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="593,30,555,36,555,30,592,25"/>
+<area shape="rect" id="Node000004" href="$encode_8c.html#a055e1f93ff250e9d0302228f5b9acf5c" title="Compress pcInPath into a v3 .huf stream at pcOutPath." alt="" coords="264,31,365,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="399,46,366,46,366,41,399,41"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse argv, dispatch a verb, and map the result to an exit code." alt="" coords="5,31,60,56"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="250,46,60,46,60,41,250,41"/>
+<area shape="rect" id="Node000006" href="$main_8c.html#a4b4f5d89095d20d9ee32d0215ccc0a9c" title="bench: time encode + all three decoders, print one JSON object." alt="" coords="108,56,216,81"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="251,57,217,62,216,57,250,51"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="94,58,60,51,61,46,95,53"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="589,61,555,56,555,51,589,55"/>
+</map>

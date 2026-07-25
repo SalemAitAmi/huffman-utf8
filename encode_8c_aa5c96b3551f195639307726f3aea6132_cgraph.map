@@ -1,0 +1,5 @@
+<map id="prvWriteVarint" name="prvWriteVarint">
+<area shape="rect" id="Node000001" title="Write ulValue as a LEB128&#45;style varint (7 payload bits per byte, high bit = continuation)." alt="" coords="5,5,121,31"/>
+<area shape="rect" id="Node000002" href="$encode_8c.html#a3719ba717f5c83be16db726c68caeee2" title="Write one byte to pxFile." alt="" coords="169,5,265,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,15,156,15,156,21,121,21"/>
+</map>

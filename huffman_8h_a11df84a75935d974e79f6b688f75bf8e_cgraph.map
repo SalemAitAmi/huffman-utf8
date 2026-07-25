@@ -1,0 +1,5 @@
+<map id="huff_lut_build" name="huff_lut_build">
+<area shape="rect" id="Node000001" title="Build the decode tables for one stream." alt="" coords="5,5,116,31"/>
+<area shape="rect" id="Node000002" href="$lut_8c.html#a9355aa49bd1efff39047fc50cd1b3f83" title="Build the canonical (Moffat&#45;Turpin) decode tables from code lengths." alt="" coords="164,5,285,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,15,150,15,150,21,116,21"/>
+</map>

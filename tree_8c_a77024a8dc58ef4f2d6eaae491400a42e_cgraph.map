@@ -1,0 +1,5 @@
+<map id="huff_gen_canonical" name="huff_gen_canonical">
+<area shape="rect" id="Node000001" title="Assign canonical codes (RFC 1951 §3.2.2) from code lengths." alt="" coords="5,5,152,31"/>
+<area shape="rect" id="Node000002" href="$tree_8c.html#a3a0b7507830dc0ce7443c09fe1bbe755" title="Reverse the low lNumBits bits of ulValue." alt="" coords="200,5,327,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,15,186,15,186,21,152,21"/>
+</map>

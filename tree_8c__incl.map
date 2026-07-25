@@ -1,0 +1,13 @@
+<map id="src/tree.c" name="src/tree.c">
+<area shape="rect" id="Node000001" title="Frequencies &#45;&gt; code lengths &#45;&gt; canonical codes, plus tree rebuild." alt="" coords="137,5,220,31"/>
+<area shape="rect" id="Node000002" href="$huffman_8h.html" title="Central header: compile&#45;time budgets, file format, types, and the complete public API contract." alt="" coords="135,79,223,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,31,181,65,176,65,176,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,72,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="157,106,75,148,72,143,155,102"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="97,152,167,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="173,106,149,142,145,139,169,103"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="191,152,262,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="189,103,214,139,209,142,184,106"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="286,152,357,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="203,102,287,143,285,148,200,106"/>
+</map>

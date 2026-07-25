@@ -1,0 +1,11 @@
+<map id="huff_canon_decode" name="huff_canon_decode">
+<area shape="rect" id="Node000001" title="Decode one symbol using the canonical tables (the shared slow path)." alt="" coords="5,55,152,80"/>
+<area shape="rect" id="Node000002" href="$tree_8c.html#a3a0b7507830dc0ce7443c09fe1bbe755" title="Reverse the low lNumBits bits of ulValue." alt="" coords="200,5,327,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,52,201,32,202,37,128,57"/>
+<area shape="rect" id="Node000003" href="$huffman_8h.html#a885aa0d4dad42c311cc831d31db8fada" title="Look at the next lNumBits bits without consuming them." alt="" coords="209,55,317,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="152,65,195,65,195,70,152,70"/>
+<area shape="rect" id="Node000005" href="$huffman_8h.html#a28bf4fd8d42b282ab295bf4625d7ae61" title="Consume lNumBits bits previously exposed by huff_bs_peek()." alt="" coords="212,104,315,129"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="128,77,202,98,201,103,126,83"/>
+<area shape="rect" id="Node000004" href="$bitstream_8c.html#a2c8a8a9a02b3684bbe7e2591113ada36" title="Top the read accumulator up to &gt;= HUFF_BS_PEEK_MAX_BITS valid bits." alt="" coords="375,55,480,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="317,65,361,65,361,70,317,70"/>
+</map>

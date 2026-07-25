@@ -1,0 +1,27 @@
+<map id="huff_bs_peek" name="huff_bs_peek">
+<area shape="rect" id="Node000001" title="Look at the next lNumBits bits without consuming them." alt="" coords="844,55,952,80"/>
+<area shape="rect" id="Node000002" href="$huffman_8h.html#aef166759d0bddf59226f3a0a29a4ee3a" title="Read and consume lNumBits bits (peek + skip)." alt="" coords="670,5,775,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="838,53,768,33,770,28,840,48"/>
+<area shape="rect" id="Node000007" href="$lut_8c.html#a7fdfc65230ef99112f95bf33c16eb668" title="Decode one symbol using the canonical tables (the shared slow path)." alt="" coords="649,55,796,80"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="830,70,796,70,796,65,830,65"/>
+<area shape="rect" id="Node000008" href="$decode_8c.html#a324a98045595642e8c6674852ec6f60d" title="Table&#45;driven decode; bForceCanon turns the LUT off entirely." alt="" coords="467,80,601,105"/>
+<area shape="poly" id="edge15_Node000001_Node000008" title=" " alt="" coords="843,86,796,95,694,102,601,100,602,94,694,96,796,90,842,81"/>
+<area shape="rect" id="Node000003" href="$decode_8c.html#ae0109d204bef1e44c158c03b54b69591" title="Decode one bit at a time through an explicit rebuilt tree." alt="" coords="264,5,419,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="656,21,419,21,419,15,656,15"/>
+<area shape="rect" id="Node000004" href="$decode_8c.html#acf99c8345f232ac01fc2d6684fe3077a" title="Decode pcInPath to pcOutPath using huff_cfg_t::eMethod." alt="" coords="111,31,213,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="251,34,213,39,213,34,250,28"/>
+<area shape="rect" id="Node000006" href="$main_8c.html#a4b4f5d89095d20d9ee32d0215ccc0a9c" title="bench: time encode + all three decoders, print one JSON object." alt="" coords="108,80,216,105"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="282,38,265,44,217,71,194,82,191,77,215,66,263,40,280,33"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse argv, dispatch a verb, and map the result to an exit code." alt="" coords="5,56,60,81"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="99,58,61,66,60,61,97,53"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="94,83,60,76,61,71,95,78"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="636,82,602,86,601,81,635,76"/>
+<area shape="rect" id="Node000009" href="$decode_8c.html#aec2fc79681782a6c5f506edf0405dd5d" title="Decode using only the canonical (Moffat&#45;Turpin) algorithm — no LUT." alt="" coords="268,104,415,129"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="453,105,416,110,415,105,453,100"/>
+<area shape="rect" id="Node000010" href="$decode_8c.html#a6d4211ca81e9255a1b78b8810faebff7" title="Decode using the primary LUT + extension sub&#45;tables (+ canonical fallback for the prefixes the tables..." alt="" coords="279,55,404,80"/>
+<area shape="poly" id="edge12_Node000008_Node000010" title=" " alt="" coords="452,85,404,78,405,73,453,79"/>
+<area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="282,102,263,95,215,71,189,59,191,54,217,66,265,90,284,97"/>
+<area shape="poly" id="edge11_Node000009_Node000006" title=" " alt="" coords="254,108,216,103,217,97,255,102"/>
+<area shape="poly" id="edge13_Node000010_Node000004" title=" " alt="" coords="264,60,213,53,213,47,265,54"/>
+<area shape="poly" id="edge14_Node000010_Node000006" title=" " alt="" coords="265,81,217,88,216,82,264,75"/>
+</map>

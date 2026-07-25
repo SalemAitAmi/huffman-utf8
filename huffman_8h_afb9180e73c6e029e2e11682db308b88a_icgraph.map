@@ -1,0 +1,13 @@
+<map id="huff_tree_static_bytes" name="huff_tree_static_bytes">
+<area shape="rect" id="Node000001" title="Static footprint of this module&#39;s scratch storage." alt="" coords="279,55,445,80"/>
+<area shape="rect" id="Node000002" href="$main_8c.html#a6e57077ac328787476359f5138d45433" title="dump: emit header, LUT plan and the full code table as JSON." alt="" coords="108,5,231,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="298,54,219,33,221,28,299,49"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a62bab3ed7c3a16be49497a0d732cfe1d" title="info: print a human&#45;readable header summary on stdout." alt="" coords="120,55,219,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="265,70,219,70,219,65,265,65"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a4b4f5d89095d20d9ee32d0215ccc0a9c" title="bench: time encode + all three decoders, print one JSON object." alt="" coords="115,104,223,129"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="299,86,221,106,219,101,298,81"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse argv, dispatch a verb, and map the result to an exit code." alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="122,38,61,60,59,55,120,33"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="106,70,60,70,60,65,106,65"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="120,102,59,80,61,75,122,97"/>
+</map>

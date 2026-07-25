@@ -1,0 +1,25 @@
+var searchData=
+[
+  ['g_5fbalphabetoverflow_0',['g_bAlphabetOverflow',['../encode_8c.html#a02347f7ee9ee67e44128ebc449ae9cf3',1,'encode.c']]],
+  ['g_5fldistinctcodepoints_1',['g_lDistinctCodePoints',['../encode_8c.html#abb8a475875e346d70882bbb9ed5da74a',1,'encode.c']]],
+  ['g_5fuccodelen_2',['g_ucCodeLen',['../encode_8c.html#af4f4eeca7ab6e282cbdb9aaafba48994',1,'encode.c']]],
+  ['g_5fucsuffixbits_3',['g_ucSuffixBits',['../lut_8c.html#a3b34ed8561c0fef9078e0278e83a9b26',1,'lut.c']]],
+  ['g_5fulhashkey_4',['g_ulHashKey',['../encode_8c.html#acd9613689de47219a68e54fca7885b54',1,'encode.c']]],
+  ['g_5fullasciicount_5',['g_ullAsciiCount',['../encode_8c.html#a27f0342a5e14c9444bd062456d42e4d2',1,'encode.c']]],
+  ['g_5fullbytecount_6',['g_ullByteCount',['../encode_8c.html#a4e156b2676a246077de6d931e6c4678e',1,'encode.c']]],
+  ['g_5fullhashcount_7',['g_ullHashCount',['../encode_8c.html#a762991d12c6e3ff27de5bc1282f5a951',1,'encode.c']]],
+  ['g_5fullsymfreq_8',['g_ullSymFreq',['../encode_8c.html#acf1e8fade6493ccb1711bdff96f5a95d',1,'encode.c']]],
+  ['g_5fulsymcodepoint_9',['g_ulSymCodePoint',['../encode_8c.html#a89634d0f4d5c747a7dabbb3321e806dd',1,'encode.c']]],
+  ['g_5fusasciiindex_10',['g_usAsciiIndex',['../encode_8c.html#ae7cfbc7801570e3017f9193236646bd1',1,'encode.c']]],
+  ['g_5fusbyteindex_11',['g_usByteIndex',['../encode_8c.html#a5031ff55131e12612082a9a6067dfcf3',1,'encode.c']]],
+  ['g_5fusdepth_12',['g_usDepth',['../tree_8c.html#a5bcf9891164708076b62cca84cf74348',1,'tree.c']]],
+  ['g_5fusfreqorder_13',['g_usFreqOrder',['../tree_8c.html#a75164a8620f2e62e8dfa9957689d1057',1,'tree.c']]],
+  ['g_5fushashindex_14',['g_usHashIndex',['../encode_8c.html#a765c8f311d806d69df30c4e37e3cbfef',1,'encode.c']]],
+  ['g_5fusheap_15',['g_usHeap',['../tree_8c.html#a5bc1d045bfccad182ad91fc0334a857d',1,'tree.c']]],
+  ['g_5fusprefixsymcount_16',['g_usPrefixSymCount',['../lut_8c.html#ab6241d486549f11973a5a7f6fc8c72c1',1,'lut.c']]],
+  ['g_5fxcodes_17',['g_xcodes',['../decode_8c.html#aeace87fbdd22c63cecd93044b7c3fae2',1,'g_xCodes:&#160;decode.c'],['../encode_8c.html#aeace87fbdd22c63cecd93044b7c3fae2',1,'g_xCodes:&#160;encode.c']]],
+  ['g_5fxhdr_18',['g_xHdr',['../decode_8c.html#a61ff689d9aba4a9e93ba6b73277e7f2d',1,'decode.c']]],
+  ['g_5fxlut_19',['g_xLut',['../lut_8c.html#a7655412f8bb2c994fcc9903804ccba22',1,'lut.c']]],
+  ['g_5fxtree_20',['g_xTree',['../tree_8c.html#aeeaa92129918238ede1595b6cd577489',1,'tree.c']]],
+  ['gotchas_20for_20future_20me_21',['11. Gotchas for future me',['../index.html#autotoc_md4',1,'']]]
+];

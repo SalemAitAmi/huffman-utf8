@@ -1,0 +1,9 @@
+<map id="huff_bs_read" name="huff_bs_read">
+<area shape="rect" id="Node000001" title="Read and consume lNumBits bits (peek + skip)." alt="" coords="5,31,111,56"/>
+<area shape="rect" id="Node000002" href="$huffman_8h.html#a885aa0d4dad42c311cc831d31db8fada" title="Look at the next lNumBits bits without consuming them." alt="" coords="159,5,267,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,32,145,26,146,32,111,37"/>
+<area shape="rect" id="Node000004" href="$huffman_8h.html#a28bf4fd8d42b282ab295bf4625d7ae61" title="Consume lNumBits bits previously exposed by huff_bs_peek()." alt="" coords="161,55,264,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="111,49,148,55,147,60,110,54"/>
+<area shape="rect" id="Node000003" href="$bitstream_8c.html#a2c8a8a9a02b3684bbe7e2591113ada36" title="Top the read accumulator up to &gt;= HUFF_BS_PEEK_MAX_BITS valid bits." alt="" coords="315,5,420,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="267,15,301,15,301,21,267,21"/>
+</map>

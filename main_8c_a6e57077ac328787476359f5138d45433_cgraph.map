@@ -1,0 +1,40 @@
+<map id="prvDumpTables" name="prvDumpTables">
+<area shape="rect" id="Node000001" title="dump: emit header, LUT plan and the full code table as JSON." alt="" coords="5,245,128,270"/>
+<area shape="rect" id="Node000002" href="$tree_8c.html#a3a0b7507830dc0ce7443c09fe1bbe755" title="Reverse the low lNumBits bits of ulValue." alt="" coords="395,22,521,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,244,75,201,94,142,108,111,125,81,148,54,175,33,202,19,231,10,292,3,352,7,403,16,402,22,351,12,292,8,232,15,204,24,177,37,151,58,130,84,112,113,99,144,80,202,72,245"/>
+<area shape="rect" id="Node000003" href="$tree_8c.html#a77024a8dc58ef4f2d6eaae491400a42e" title="Assign canonical codes (RFC 1951 §3.2.2) from code lengths." alt="" coords="186,48,333,73"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="70,243,83,211,105,167,135,122,174,82,182,77,185,81,178,86,139,125,109,170,88,213,75,245"/>
+<area shape="rect" id="Node000004" href="$decode_8c.html#a8c489bcb9a0737f101ff479f905c9b88" title="Access the shared header scratch instance." alt="" coords="195,97,324,122"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="74,243,112,189,141,158,175,131,186,125,188,130,177,136,145,162,116,192,78,246"/>
+<area shape="rect" id="Node000005" href="$lut_8c.html#a11df84a75935d974e79f6b688f75bf8e" title="Build the decode tables for one stream." alt="" coords="204,146,315,172"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="82,243,122,212,175,181,191,174,193,179,177,185,125,216,85,247"/>
+<area shape="rect" id="Node000007" href="$lut_8c.html#a5d42ebe175a9c3c21f14fde8af988edd" title="Access the shared decode&#45;table instance." alt="" coords="193,196,326,221"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="116,242,195,222,196,227,118,247"/>
+<area shape="rect" id="Node000008" href="$lut_8c.html#a03b02738da64a92636dd7eb46ccccb5a" title="Static footprint of this module&#39;s scratch storage." alt="" coords="181,245,338,270"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="128,255,167,255,167,260,128,260"/>
+<area shape="rect" id="Node000009" href="$decode_8c.html#a83a789e3ebff7ed6364f3f0328194b10" title="Parse and validate a stream header plus its symbol table." alt="" coords="192,294,327,320"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="118,268,196,288,195,293,116,273"/>
+<area shape="rect" id="Node000015" href="$encode_8c.html#aff291597ab3f0974eae9a30c5eca9004" title="Human&#45;readable name of a HUFF_S_* strategy value." alt="" coords="183,344,335,369"/>
+<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="85,268,126,298,177,329,197,337,195,342,175,333,123,303,82,273"/>
+<area shape="rect" id="Node000016" href="$tree_8c.html#afb9180e73c6e029e2e11682db308b88a" title="Static footprint of this module&#39;s scratch storage." alt="" coords="176,393,343,418"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="78,269,117,322,145,352,177,378,191,385,188,390,175,382,141,356,112,325,74,272"/>
+<area shape="rect" id="Node000017" href="$utf8_8c.html#a4b11ee32f89d036f4035c7aeba6a1db0" title="Encode ulCodePoint as UTF&#45;8 (or as its escaped raw byte)." alt="" coords="391,469,525,494"/>
+<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="75,270,87,302,108,346,138,391,157,411,177,427,225,452,277,468,329,477,377,481,377,486,328,482,275,473,223,457,175,432,153,414,134,394,103,348,82,304,70,271"/>
+<area shape="rect" id="Node000018" href="$main_8c.html#a6d8f4e06a2fb4c841a84a1304d6f4ae9" title="Write one code point as a JSON&#45;string&#45;safe display glyph." alt="" coords="191,494,327,520"/>
+<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="73,270,84,309,105,363,136,422,155,449,178,473,197,486,194,491,174,477,151,452,131,424,100,365,79,310,68,271"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="333,48,380,42,381,47,333,54"/>
+<area shape="rect" id="Node000006" href="$lut_8c.html#a9355aa49bd1efff39047fc50cd1b3f83" title="Build the canonical (Moffat&#45;Turpin) decode tables from code lengths." alt="" coords="397,146,519,172"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="315,156,383,156,383,162,315,162"/>
+<area shape="rect" id="Node000010" href="$decode_8c.html#ad646332996beaf599308bf878ef1d2fa" title="Read a little&#45;endian uint16 from pxFile." alt="" coords="407,196,509,221"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="315,292,341,279,356,268,365,256,374,243,389,230,400,224,402,229,392,234,378,247,369,259,359,271,344,284,317,297"/>
+<area shape="rect" id="Node000011" href="$decode_8c.html#ab0255ef0afcb46009fa1b2574ef76641" title="Read a little&#45;endian uint32 from pxFile." alt="" coords="407,245,509,270"/>
+<area shape="poly" id="edge11_Node000009_Node000011" title=" " alt="" coords="310,292,393,271,394,276,312,297"/>
+<area shape="rect" id="Node000012" href="$decode_8c.html#acd3ae6bf8e3db16d15174d906b35067d" title="Read a little&#45;endian uint64 from pxFile." alt="" coords="407,294,509,320"/>
+<area shape="poly" id="edge12_Node000009_Node000012" title=" " alt="" coords="327,304,393,304,393,310,327,310"/>
+<area shape="rect" id="Node000013" href="$decode_8c.html#a73aba2b389fc4c4530b2e17be458057a" title="Read one byte from pxFile." alt="" coords="573,370,668,396"/>
+<area shape="poly" id="edge13_Node000009_Node000013" title=" " alt="" coords="321,317,560,368,559,373,320,322"/>
+<area shape="rect" id="Node000014" href="$decode_8c.html#acb23a87bde2ea66eaa087d1d404bb06e" title="Read a varint written by encode.c&#39;s prvWriteVarint()." alt="" coords="401,396,515,421"/>
+<area shape="poly" id="edge14_Node000009_Node000014" title=" " alt="" coords="318,317,344,329,359,340,369,351,392,374,415,387,412,392,389,378,365,355,356,344,341,333,316,322"/>
+<area shape="poly" id="edge15_Node000014_Node000013" title=" " alt="" coords="515,397,559,390,560,395,516,402"/>
+<area shape="poly" id="edge20_Node000018_Node000017" title=" " alt="" coords="327,496,376,489,377,495,328,501"/>
+</map>

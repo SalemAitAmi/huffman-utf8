@@ -1,0 +1,7 @@
+<map id="huff_bs_close" name="huff_bs_close">
+<area shape="rect" id="Node000001" title="Flush (write mode), free the window, and zero the whole object." alt="" coords="5,5,116,31"/>
+<area shape="rect" id="Node000002" href="$bitstream_8c.html#adf48138184cbced81777b5e6c8c94e13" title="Zero&#45;pad the trailing partial byte and push the window to stdio." alt="" coords="164,5,271,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,15,150,15,150,21,116,21"/>
+<area shape="rect" id="Node000003" href="$bitstream_8c.html#a96697c41543c44cee2ab22353344db82" title="Hand the full window to stdio if it has no room left." alt="" coords="319,5,473,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="271,15,305,15,305,21,271,21"/>
+</map>

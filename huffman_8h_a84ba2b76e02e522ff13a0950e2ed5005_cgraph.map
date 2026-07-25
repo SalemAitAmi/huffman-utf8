@@ -1,0 +1,5 @@
+<map id="huff_bs_write" name="huff_bs_write">
+<area shape="rect" id="Node000001" title="Append the low lNumBits bits of ullBits to the stream." alt="" coords="5,5,115,31"/>
+<area shape="rect" id="Node000002" href="$bitstream_8c.html#a96697c41543c44cee2ab22353344db82" title="Hand the full window to stdio if it has no room left." alt="" coords="163,5,317,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,15,149,15,149,21,115,21"/>
+</map>

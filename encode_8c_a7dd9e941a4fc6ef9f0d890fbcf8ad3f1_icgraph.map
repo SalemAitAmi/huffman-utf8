@@ -1,0 +1,18 @@
+<map id="prvMix32" name="prvMix32">
+<area shape="rect" id="Node000001" title="Avalanche mix (lowbias32) applied before masking to a hash slot." alt="" coords="755,24,837,49"/>
+<area shape="rect" id="Node000002" href="$encode_8c.html#a1a484daef56b3a4a220543d6744a75c4" title="Home slot of ulCodePoint in the hash table." alt="" coords="605,24,707,49"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="741,39,707,39,707,34,741,34"/>
+<area shape="rect" id="Node000003" href="$encode_8c.html#a055e1f93ff250e9d0302228f5b9acf5c" title="Compress pcInPath into a v3 .huf stream at pcOutPath." alt="" coords="264,24,365,49"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="602,23,557,14,485,8,414,14,356,27,355,21,413,9,485,3,558,9,603,18"/>
+<area shape="rect" id="Node000006" href="$encode_8c.html#a398a4fa5dab56bb82e358c37ceefead9" title="Count one occurrence of ulCodePoint in the pass&#45;1 histograms." alt="" coords="413,24,557,49"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="591,39,558,39,558,34,591,34"/>
+<area shape="rect" id="Node000007" href="$encode_8c.html#a46d959e78f81bb1fa5d7b0a899b3dd37" title="Dense index of ulCodePoint (pass&#45;2 lookup)." alt="" coords="419,73,552,99"/>
+<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="599,56,531,76,530,71,597,51"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse argv, dispatch a verb, and map the result to an exit code." alt="" coords="5,24,60,49"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="250,39,60,39,60,34,250,34"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a4b4f5d89095d20d9ee32d0215ccc0a9c" title="bench: time encode + all three decoders, print one JSON object." alt="" coords="108,49,216,75"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="251,50,217,56,216,50,250,45"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="94,51,60,45,61,39,95,46"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="400,39,366,39,366,34,400,34"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="427,72,359,52,360,47,428,67"/>
+</map>

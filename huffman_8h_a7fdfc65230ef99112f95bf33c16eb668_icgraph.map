@@ -1,0 +1,18 @@
+<map id="huff_canon_decode" name="huff_canon_decode">
+<area shape="rect" id="Node000001" title="Decode one symbol using the canonical tables (the shared slow path)." alt="" coords="641,31,788,56"/>
+<area shape="rect" id="Node000002" href="$decode_8c.html#a324a98045595642e8c6674852ec6f60d" title="Table&#45;driven decode; bForceCanon turns the LUT off entirely." alt="" coords="459,31,593,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="627,46,594,46,594,41,627,41"/>
+<area shape="rect" id="Node000003" href="$decode_8c.html#aec2fc79681782a6c5f506edf0405dd5d" title="Decode using only the canonical (Moffat&#45;Turpin) algorithm — no LUT." alt="" coords="264,5,411,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="445,35,411,30,411,25,446,30"/>
+<area shape="rect" id="Node000007" href="$decode_8c.html#a6d4211ca81e9255a1b78b8810faebff7" title="Decode using the primary LUT + extension sub&#45;tables (+ canonical fallback for the prefixes the tables..." alt="" coords="275,55,400,80"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="445,56,401,62,400,57,445,51"/>
+<area shape="rect" id="Node000004" href="$decode_8c.html#acf99c8345f232ac01fc2d6684fe3077a" title="Decode pcInPath to pcOutPath using huff_cfg_t::eMethod." alt="" coords="111,5,213,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="250,21,213,21,213,15,250,15"/>
+<area shape="rect" id="Node000006" href="$main_8c.html#a4b4f5d89095d20d9ee32d0215ccc0a9c" title="bench: time encode + all three decoders, print one JSON object." alt="" coords="108,55,216,80"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="279,37,209,57,208,52,278,32"/>
+<area shape="rect" id="Node000005" href="$main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse argv, dispatch a verb, and map the result to an exit code." alt="" coords="5,31,60,56"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="99,33,61,41,60,36,97,28"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="94,57,60,51,61,46,95,52"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="278,53,208,33,209,28,279,48"/>
+<area shape="poly" id="edge9_Node000007_Node000006" title=" " alt="" coords="261,70,216,70,216,65,261,65"/>
+</map>

@@ -1,0 +1,33 @@
+<map id="prvReadU32" name="prvReadU32">
+<area shape="rect" id="Node000001" title="Read a little&#45;endian uint32 from pxFile." alt="" coords="981,155,1084,180"/>
+<area shape="rect" id="Node000002" href="$decode_8c.html#a83a789e3ebff7ed6364f3f0328194b10" title="Parse and validate a stream header plus its symbol table." alt="" coords="799,155,933,180"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="968,170,933,170,933,165,968,165"/>
+<area shape="rect" id="Node000003" href="$main_8c.html#a6e57077ac328787476359f5138d45433" title="dump: emit header, LUT plan and the full code table as JSON." alt="" coords="473,5,595,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="823,151,562,33,564,28,825,147"/>
+<area shape="rect" id="Node000005" href="$decode_8c.html#a4c11d3f5910a0c33d827482c29dec40a" title="Open input, parse the header, then open output — in that order." alt="" coords="649,129,751,155"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="784,158,750,152,751,147,785,152"/>
+<area shape="rect" id="Node000008" href="$main_8c.html#a4b4f5d89095d20d9ee32d0215ccc0a9c" title="bench: time encode + all three decoders, print one JSON object." alt="" coords="108,129,216,155"/>
+<area shape="poly" id="edge19_Node000002_Node000008" title=" " alt="" coords="785,176,681,182,551,185,407,182,264,170,203,157,205,152,264,165,408,176,551,179,681,176,785,171"/>
+<area shape="rect" id="Node000012" href="$main_8c.html#a62bab3ed7c3a16be49497a0d732cfe1d" title="info: print a human&#45;readable header summary on stdout." alt="" coords="651,231,749,256"/>
+<area shape="poly" id="edge17_Node000002_Node000012" title=" " alt="" coords="826,188,730,233,728,228,824,183"/>
+<area shape="rect" id="Node000004" href="$main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse argv, dispatch a verb, and map the result to an exit code." alt="" coords="5,105,60,131"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="459,15,366,13,264,21,184,37,109,70,78,88,51,107,48,103,75,84,107,65,183,32,264,15,366,7,459,9"/>
+<area shape="rect" id="Node000006" href="$decode_8c.html#ae0109d204bef1e44c158c03b54b69591" title="Decode one bit at a time through an explicit rebuilt tree." alt="" coords="264,129,419,155"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="636,145,419,145,419,139,636,139"/>
+<area shape="rect" id="Node000009" href="$decode_8c.html#a324a98045595642e8c6674852ec6f60d" title="Table&#45;driven decode; bForceCanon turns the LUT off entirely." alt="" coords="467,79,601,104"/>
+<area shape="poly" id="edge10_Node000005_Node000009" title=" " alt="" coords="643,128,576,107,577,102,645,123"/>
+<area shape="rect" id="Node000007" href="$decode_8c.html#acf99c8345f232ac01fc2d6684fe3077a" title="Decode pcInPath to pcOutPath using huff_cfg_t::eMethod." alt="" coords="111,80,213,105"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="280,128,209,108,210,103,282,123"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="250,145,217,145,217,139,250,139"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="99,108,61,115,60,110,97,103"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="94,132,60,126,61,120,95,127"/>
+<area shape="rect" id="Node000010" href="$decode_8c.html#aec2fc79681782a6c5f506edf0405dd5d" title="Decode using only the canonical (Moffat&#45;Turpin) algorithm — no LUT." alt="" coords="268,80,415,105"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="453,95,415,95,415,89,453,89"/>
+<area shape="rect" id="Node000011" href="$decode_8c.html#a6d4211ca81e9255a1b78b8810faebff7" title="Decode using the primary LUT + extension sub&#45;tables (+ canonical fallback for the prefixes the tables..." alt="" coords="279,31,404,56"/>
+<area shape="poly" id="edge14_Node000009_Node000011" title=" " alt="" coords="469,78,393,59,394,54,470,73"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="254,95,213,95,213,90,254,90"/>
+<area shape="poly" id="edge13_Node000010_Node000008" title=" " alt="" coords="282,112,210,132,209,127,280,107"/>
+<area shape="poly" id="edge15_Node000011_Node000007" title=" " alt="" coords="282,62,210,82,209,77,280,57"/>
+<area shape="poly" id="edge16_Node000011_Node000008" title=" " alt="" coords="276,64,265,70,251,81,242,93,232,105,218,119,196,132,193,127,214,115,228,102,237,90,247,77,263,65,274,59"/>
+<area shape="poly" id="edge18_Node000012_Node000004" title=" " alt="" coords="637,247,534,245,400,234,252,211,178,193,107,170,74,153,47,133,50,129,77,148,109,165,180,188,253,206,401,229,534,240,637,242"/>
+</map>

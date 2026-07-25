@@ -1,0 +1,5 @@
+<map id="prvPickStrategy" name="prvPickStrategy">
+<area shape="rect" id="Node000001" title="Choose the LUT root width and table&#45;strategy hint for the decoder." alt="" coords="5,5,131,31"/>
+<area shape="rect" id="Node000002" href="$tree_8c.html#a597d5f5a78816ea06b43cf8c04ad740c" title="Longest code length in a length table." alt="" coords="179,5,327,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,15,165,15,165,21,131,21"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="huff_rebuild_tree" name="huff_rebuild_tree">
+<area shape="rect" id="Node000001" title="Materialise an explicit binary tree from canonical codes." alt="" coords="5,5,137,31"/>
+<area shape="rect" id="Node000002" href="$tree_8c.html#a02b1266039d1840c9a2b197f6b506198" title="Bump&#45;allocate one empty node from pxTree&#39;s pool." alt="" coords="185,5,319,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,15,171,15,171,21,137,21"/>
+</map>

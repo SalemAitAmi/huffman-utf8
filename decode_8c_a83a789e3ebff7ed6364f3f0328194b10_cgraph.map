@@ -1,0 +1,14 @@
+<map id="huff_read_header" name="huff_read_header">
+<area shape="rect" id="Node000001" title="Parse and validate a stream header plus its symbol table." alt="" coords="5,104,140,129"/>
+<area shape="rect" id="Node000002" href="$decode_8c.html#ad646332996beaf599308bf878ef1d2fa" title="Read a little&#45;endian uint16 from pxFile." alt="" coords="194,5,297,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,102,133,72,187,40,198,34,200,39,189,44,136,76,93,106"/>
+<area shape="rect" id="Node000003" href="$decode_8c.html#ab0255ef0afcb46009fa1b2574ef76641" title="Read a little&#45;endian uint32 from pxFile." alt="" coords="194,55,297,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="117,101,186,81,188,86,119,107"/>
+<area shape="rect" id="Node000004" href="$decode_8c.html#acd3ae6bf8e3db16d15174d906b35067d" title="Read a little&#45;endian uint64 from pxFile." alt="" coords="194,104,297,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="140,114,180,114,180,119,140,119"/>
+<area shape="rect" id="Node000005" href="$decode_8c.html#a73aba2b389fc4c4530b2e17be458057a" title="Read one byte from pxFile." alt="" coords="351,180,445,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="129,127,338,176,337,181,127,132"/>
+<area shape="rect" id="Node000006" href="$decode_8c.html#acb23a87bde2ea66eaa087d1d404bb06e" title="Read a varint written by encode.c&#39;s prvWriteVarint()." alt="" coords="188,205,303,231"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="96,127,189,184,210,196,208,200,187,188,93,132"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="303,206,337,200,337,205,303,211"/>
+</map>

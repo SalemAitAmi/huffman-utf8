@@ -1,0 +1,16 @@
+<map id="prvOpenPair" name="prvOpenPair">
+<area shape="rect" id="Node000001" title="Open input, parse the header, then open output — in that order." alt="" coords="5,104,107,129"/>
+<area shape="rect" id="Node000002" href="$decode_8c.html#a83a789e3ebff7ed6364f3f0328194b10" title="Parse and validate a stream header plus its symbol table." alt="" coords="155,104,289,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,114,141,114,141,119,107,119"/>
+<area shape="rect" id="Node000003" href="$decode_8c.html#ad646332996beaf599308bf878ef1d2fa" title="Read a little&#45;endian uint16 from pxFile." alt="" coords="343,5,446,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="239,102,283,72,336,40,347,34,350,39,339,44,285,76,242,106"/>
+<area shape="rect" id="Node000004" href="$decode_8c.html#ab0255ef0afcb46009fa1b2574ef76641" title="Read a little&#45;endian uint32 from pxFile." alt="" coords="343,55,446,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="266,101,335,81,337,86,268,107"/>
+<area shape="rect" id="Node000005" href="$decode_8c.html#acd3ae6bf8e3db16d15174d906b35067d" title="Read a little&#45;endian uint64 from pxFile." alt="" coords="343,104,446,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="290,114,329,114,329,119,290,119"/>
+<area shape="rect" id="Node000006" href="$decode_8c.html#a73aba2b389fc4c4530b2e17be458057a" title="Read one byte from pxFile." alt="" coords="500,180,595,205"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="278,127,487,176,486,181,277,132"/>
+<area shape="rect" id="Node000007" href="$decode_8c.html#acb23a87bde2ea66eaa087d1d404bb06e" title="Read a varint written by encode.c&#39;s prvWriteVarint()." alt="" coords="337,205,452,231"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="245,127,339,184,360,196,357,200,336,188,242,132"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="452,206,486,200,487,205,453,211"/>
+</map>
