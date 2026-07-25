@@ -1,6 +1,7 @@
 /build/
 /out/
 /reports/
+/docs/
 /huffman
 /huffman-pg
 /huffman-dbg

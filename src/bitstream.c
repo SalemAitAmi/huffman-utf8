@@ -1,69 +1,126 @@
+/**
+ * @file bitstream.c
+ * @brief LSB-first bit stream reader/writer layered over a stdio I/O window.
+ *
+ * Bit order is **stream order**: the first bit written is bit 0 of the first
+ * byte.  That matches huff_code_t::ulBits, so the encoder can OR a whole code
+ * into the accumulator in one shift and the decoder can index its LUT directly
+ * with a peek.  Canonical (MSB-first) comparisons reverse the window once —
+ * see huff_canon_decode().
+ *
+ * The only heap allocation in the codec is the window allocated here.
+ * Public API contracts live in huffman.h.
+ */
 #include "huffman.h"
-int huff_bs_open_read(huff_bs_t *bs, FILE *fp, size_t winsz)
+
+/* huff_bs_open_read() — see huffman.h. */
+int huff_bs_open_read(huff_bs_t *pxBs, FILE *pxFile, size_t szWindowSize)
 {
-    memset(bs, 0, sizeof *bs);
-    bs->fp = fp; bs->mode = HUFF_BS_READ; bs->winsz = winsz;
-    bs->win = (uint8_t *)malloc(winsz);
-    return bs->win ? HUFF_OK : HUFF_ERR_MEM;
+    memset(pxBs, 0, sizeof *pxBs);
+    pxBs->pxFile       = pxFile;
+    pxBs->eMode        = HUFF_BS_READ;
+    pxBs->szWindowSize = szWindowSize;
+    pxBs->pucWindow    = (uint8_t *)malloc(szWindowSize);
+    return pxBs->pucWindow ? HUFF_OK : HUFF_ERR_MEM;
 }
-int huff_bs_open_write(huff_bs_t *bs, FILE *fp, size_t winsz)
+
+/* huff_bs_open_write() — see huffman.h. */
+int huff_bs_open_write(huff_bs_t *pxBs, FILE *pxFile, size_t szWindowSize)
 {
-    memset(bs, 0, sizeof *bs);
-    bs->fp = fp; bs->mode = HUFF_BS_WRITE; bs->winsz = winsz;
-    bs->win = (uint8_t *)malloc(winsz);
-    return bs->win ? HUFF_OK : HUFF_ERR_MEM;
+    memset(pxBs, 0, sizeof *pxBs);
+    pxBs->pxFile       = pxFile;
+    pxBs->eMode        = HUFF_BS_WRITE;
+    pxBs->szWindowSize = szWindowSize;
+    pxBs->pucWindow    = (uint8_t *)malloc(szWindowSize);
+    return pxBs->pucWindow ? HUFF_OK : HUFF_ERR_MEM;
 }
-void huff_bs_close(huff_bs_t *bs)
+
+/* huff_bs_close() — see huffman.h (note the bError-zeroing warning there). */
+void huff_bs_close(huff_bs_t *pxBs)
 {
-    if (!bs) return;
-    if (bs->mode == HUFF_BS_WRITE) huff_bs_flush(bs);
-    free(bs->win);
-    memset(bs, 0, sizeof *bs);
+    if (!pxBs) return;
+    if (pxBs->eMode == HUFF_BS_WRITE) huff_bs_flush(pxBs);
+    free(pxBs->pucWindow);
+    memset(pxBs, 0, sizeof *pxBs);      /* no dangling window pointer */
 }
-/*  Keep >= 56 valid bits so any peek of up to 56 bits succeeds.
- *  Also heals a negative `avail` (over-skip past EOF), which in the
- *  original caused a negative shift (UB) on the next refill.            */
-void huff_bs_refill(huff_bs_t *bs)
+
+/* huff_bs_refill() — see huffman.h.
+ *
+ * Keeping >= 56 bits resident means any peek of up to 56 bits succeeds with a
+ * single (unlikely) refill check.  The negative-lBitsAvail healing below exists
+ * because a decoder may over-skip at EOF; without it the next refill performed
+ * a negative shift (undefined behaviour). */
+void huff_bs_refill(huff_bs_t *pxBs)
 {
-    if (HUFF_UNLIKELY(bs->avail < 0)) { bs->buf = 0; bs->avail = 0; }
-    while (bs->avail <= 56 && !bs->eof) {
-        if (bs->wpos >= bs->wfill) {
-            bs->wfill = fread(bs->win, 1, bs->winsz, bs->fp);
-            bs->wpos  = 0;
-            if (bs->wfill == 0) { bs->eof = 1; return; }
+    if (HUFF_UNLIKELY(pxBs->lBitsAvail < 0)) {
+        pxBs->ullBitBuf  = 0;
+        pxBs->lBitsAvail = 0;
+    }
+
+    while (pxBs->lBitsAvail <= HUFF_BS_PEEK_MAX_BITS && !pxBs->bEof) {
+        if (pxBs->szWindowPos >= pxBs->szWindowFill) {          /* window drained */
+            pxBs->szWindowFill = fread(pxBs->pucWindow, 1, pxBs->szWindowSize, pxBs->pxFile);
+            pxBs->szWindowPos  = 0;
+            if (pxBs->szWindowFill == 0) {
+                pxBs->bEof = 1;
+                return;
+            }
         }
-        bs->buf   |= (uint64_t)bs->win[bs->wpos++] << bs->avail;
-        bs->avail += 8;
+        /* Stream order: the new byte becomes the most-significant valid bits. */
+        pxBs->ullBitBuf  |= (uint64_t)pxBs->pucWindow[pxBs->szWindowPos++] << pxBs->lBitsAvail;
+        pxBs->lBitsAvail += 8;
     }
 }
-void huff_bs_write(huff_bs_t *bs, uint64_t bits, int n)
+
+/**
+ * @brief Hand the full window to stdio if it has no room left.
+ * @param pxBs  Writer whose window is checked; on a short fwrite() the failure
+ *              is recorded in huff_bs_t::bError rather than returned, keeping
+ *              the hot encode loop branch-light (the caller checks bError once
+ *              after flushing).
+ */
+static void prvSpillWindowIfFull(huff_bs_t *pxBs)
 {
-    if (n <= 0) return;
-    bs->buf   |= (bits & ((1ULL << n) - 1)) << bs->avail;
-    bs->avail += n;
-    while (bs->avail >= 8) {
-        if (bs->wpos >= bs->winsz) {
-            if (fwrite(bs->win, 1, bs->wpos, bs->fp) != bs->wpos) bs->err = 1;
-            bs->wpos = 0;
-        }
-        bs->win[bs->wpos++] = (uint8_t)(bs->buf & 0xFF);
-        bs->buf >>= 8;
-        bs->avail -= 8;
+    if (pxBs->szWindowPos >= pxBs->szWindowSize) {
+        if (fwrite(pxBs->pucWindow, 1, pxBs->szWindowPos, pxBs->pxFile) != pxBs->szWindowPos)
+            pxBs->bError = 1;
+        pxBs->szWindowPos = 0;
     }
 }
-void huff_bs_flush(huff_bs_t *bs)
+
+/* huff_bs_write() — see huffman.h. */
+void huff_bs_write(huff_bs_t *pxBs, uint64_t ullBits, int lNumBits)
 {
-    if (bs->mode != HUFF_BS_WRITE) return;
-    if (bs->avail > 0) {                       /* drain partial byte */
-        if (bs->wpos >= bs->winsz) {
-            if (fwrite(bs->win, 1, bs->wpos, bs->fp) != bs->wpos) bs->err = 1;
-            bs->wpos = 0;
-        }
-        bs->win[bs->wpos++] = (uint8_t)(bs->buf & 0xFF);
-        bs->buf = 0; bs->avail = 0;
+    if (lNumBits <= 0) return;
+
+    /* Mask defensively: callers pass canonical codes, but a stale high bit
+     * would corrupt every later byte in the accumulator. */
+    pxBs->ullBitBuf  |= (ullBits & ((1ULL << lNumBits) - 1)) << pxBs->lBitsAvail;
+    pxBs->lBitsAvail += lNumBits;
+
+    while (pxBs->lBitsAvail >= 8) {                     /* drain whole bytes */
+        prvSpillWindowIfFull(pxBs);
+        pxBs->pucWindow[pxBs->szWindowPos++] = (uint8_t)(pxBs->ullBitBuf & 0xFF);
+        pxBs->ullBitBuf >>= 8;
+        pxBs->lBitsAvail -= 8;
     }
-    if (bs->wpos > 0) {
-        if (fwrite(bs->win, 1, bs->wpos, bs->fp) != bs->wpos) bs->err = 1;
-        bs->wpos = 0;
+}
+
+/* huff_bs_flush() — see huffman.h. */
+void huff_bs_flush(huff_bs_t *pxBs)
+{
+    if (pxBs->eMode != HUFF_BS_WRITE) return;
+
+    if (pxBs->lBitsAvail > 0) {                         /* drain partial byte */
+        prvSpillWindowIfFull(pxBs);
+        pxBs->pucWindow[pxBs->szWindowPos++] = (uint8_t)(pxBs->ullBitBuf & 0xFF);
+        pxBs->ullBitBuf  = 0;
+        pxBs->lBitsAvail = 0;
+    }
+
+    if (pxBs->szWindowPos > 0) {                        /* hand over the tail */
+        if (fwrite(pxBs->pucWindow, 1, pxBs->szWindowPos, pxBs->pxFile) != pxBs->szWindowPos)
+            pxBs->bError = 1;
+        pxBs->szWindowPos = 0;
     }
 }

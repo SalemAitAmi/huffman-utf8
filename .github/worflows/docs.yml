@@ -1,0 +1,71 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  docs.yml — rebuild the Doxygen site on every push to main and publish the
+#  generated HTML to the existing `gh-pages` branch.
+#
+#  Prerequisites (one-time, manual):
+#    1. The orphan `gh-pages` branch exists (created by hand).
+#    2. Repo Settings -> Pages -> Source: "Deploy from a branch",
+#       Branch: gh-pages, Folder: / (root).
+#
+#  The deploy step replaces the branch contents with docs/html and adds
+#  .nojekyll automatically, so Doxygen's underscore-prefixed files are served
+#  verbatim instead of being swallowed by Jekyll.
+# ═══════════════════════════════════════════════════════════════════════════
+name: docs
+
+on:
+  push:
+    branches: [main]
+    # Optional narrowing: uncomment to skip rebuilds for pushes that cannot
+    # change the documentation (ui/, corpus, etc.).
+    # paths:
+    #   - 'src/**'
+    #   - 'README.md'
+    #   - 'Doxyfile'
+    #   - '.github/workflows/docs.yml'
+  # Manual trigger for re-publishing without a code change (e.g. after
+  # editing the Doxyfile on a branch or recreating gh-pages).
+  workflow_dispatch:
+
+# The deploy step pushes to gh-pages with the workflow's GITHUB_TOKEN, which
+# needs write access to repository contents (the default token is read-only).
+permissions:
+  contents: write
+
+# Never let two doc deployments race each other: a second push while a build
+# is in flight cancels the stale one and publishes only the newest state.
+concurrency:
+  group: docs-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install doxygen + graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends doxygen graphviz
+          doxygen --version
+
+      # WARN_AS_ERROR = FAIL_ON_WARNINGS in the Doxyfile makes this step fail
+      # the build on any undocumented entity, missing @param, or broken
+      # reference — documentation drift blocks the deploy instead of
+      # silently publishing incomplete docs.
+      - name: Generate documentation
+        run: doxygen Doxyfile
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages        # existing branch; never created here
+          publish_dir: docs/html          # OUTPUT_DIRECTORY/HTML_OUTPUT
+          # Keep gh-pages as a single snapshot commit instead of an
+          # ever-growing history of generated HTML (the real history lives
+          # in main; generated artefacts do not need their own).
+          force_orphan: true
+          commit_message: "docs: rebuild for ${{ github.sha }}"

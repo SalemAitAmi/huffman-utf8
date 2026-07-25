@@ -1,0 +1,113 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  Doxyfile — Huffman Lab
+#
+#  Only non-default tags are set; everything omitted uses the Doxygen default.
+#  Output is HTML-only (the docs are statically hosted from gh-pages, so no
+#  LaTeX/RTF/man/XML/DocBook is ever generated).
+#
+#  Local build:   doxygen Doxyfile        ->  docs/html/index.html
+#  CI build:      .github/workflows/docs.yml
+# ═══════════════════════════════════════════════════════════════════════════
+
+# ── Project identity ─────────────────────────────────────────────────────
+PROJECT_NAME           = "Huffman Lab"
+PROJECT_NUMBER         = "v3"
+PROJECT_BRIEF          = "Order-0 Huffman codec over byte or UTF-8 code-point alphabets"
+OUTPUT_DIRECTORY       = docs
+OUTPUT_LANGUAGE        = English
+
+# ── Input ────────────────────────────────────────────────────────────────
+# Only the codec and the top-level README are documentation sources.  The
+# Python tooling (ui/, viz/) is documented in the README, not via Doxygen.
+INPUT                  = src README.md
+FILE_PATTERNS          = *.c *.h *.md
+RECURSIVE              = NO
+INPUT_ENCODING         = UTF-8
+
+# The README becomes the landing page, so the architectural overview,
+# naming legend and workflows are the first thing a reader sees.
+USE_MDFILE_AS_MAINPAGE = README.md
+MARKDOWN_SUPPORT       = YES
+TOC_INCLUDE_HEADINGS   = 3
+
+# Strip the absolute checkout prefix so file pages read "src/lut.c", not a
+# CI runner path; keeps output reproducible across machines.
+FULL_PATH_NAMES        = YES
+STRIP_FROM_PATH        = .
+
+# ── C-project behaviour ──────────────────────────────────────────────────
+OPTIMIZE_OUTPUT_FOR_C  = YES
+# All aggregates are `typedef struct { ... } huff_*_t;` — show them under the
+# typedef name instead of as anonymous structs.
+TYPEDEF_HIDES_STRUCT   = YES
+# We deliberately do NOT use EXTRACT_ALL: every entity must carry its own
+# documentation, and anything undocumented is reported (and fails CI, below).
+EXTRACT_ALL            = NO
+# The prv* helpers and g_* module globals are documented in the .c files and
+# belong in the docs — they are the bulk of the implementation narrative.
+EXTRACT_STATIC         = YES
+INTERNAL_DOCS          = YES
+# Keep the declaration order of huffman.h (it is organised by module:
+# bitstream -> utf8 -> tree -> lut -> encode -> decode); alphabetic sorting
+# would scramble that narrative.
+SORT_MEMBER_DOCS       = NO
+SORT_BRIEF_DOCS        = NO
+# Explicit @brief tags are used everywhere; autobrief heuristics would only
+# add ambiguity.
+JAVADOC_AUTOBRIEF      = NO
+QT_AUTOBRIEF           = NO
+
+# ── Warnings: documentation completeness is enforced, not aspirational ───
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+# Flag any function whose @param list is not exhaustive or whose return value
+# is undocumented — the project's stated documentation contract.
+WARN_NO_PARAMDOC       = YES
+# Make CI fail when documentation drifts from the code.  Relax to NO only if
+# a Doxygen version quirk produces a false positive you cannot silence.
+WARN_AS_ERROR          = FAIL_ON_WARNINGS
+
+# ── Preprocessing ────────────────────────────────────────────────────────
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+# Expand ONLY the macros listed in PREDEFINED.  HUFF_LIKELY/HUFF_UNLIKELY are
+# flattened to plain expressions so the inline hot-path functions in
+# huffman.h render readably; their own docs come from the @def blocks.
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = "HUFF_LIKELY(x)=(x)" \
+                         "HUFF_UNLIKELY(x)=(x)"
+
+# ── Source browser ───────────────────────────────────────────────────────
+# Cross-linked source pages: every entity page links to the implementation,
+# and "Referenced by" / "References" sections make the call structure
+# navigable without leaving the browser.
+SOURCE_BROWSER         = YES
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+
+# ── Diagrams (graphviz is installed in CI) ───────────────────────────────
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+
+# ── HTML output (the only format) ────────────────────────────────────────
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_TREEVIEW      = YES
+SEARCHENGINE           = YES
+SERVER_BASED_SEARCH    = NO
+# No embedded timestamps: identical sources produce byte-identical pages, so
+# the gh-pages diff is empty when nothing actually changed.
+HTML_TIMESTAMP         = NO
+
+# ── Every other output format: off ───────────────────────────────────────
+GENERATE_LATEX         = NO
+GENERATE_RTF           = NO
+GENERATE_MAN           = NO
+GENERATE_XML           = NO
+GENERATE_DOCBOOK       = NO
